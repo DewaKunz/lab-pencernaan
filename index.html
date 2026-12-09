@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FF7A59">
+  <meta name="description" content="Media pembelajaran interaktif IPAS kelas 5 SD tentang Sistem Pencernaan Manusia lengkap dengan materi bergambar, animasi perjalanan makanan, dan 6 game seru bersama Lambi.">
+  <meta property="og:title" content="Petualangan Sistem Pencernaan | Media Belajar IPAS Kelas 5 SD">
+  <meta property="og:description" content="Ikuti perjalanan makanan dari mulut sampai ke ujung perjalanannya. Pelajari materi interaktif dan mainkan 6 game seru!">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Petualangan Sistem Pencernaan | Media Belajar IPAS Kelas 5 SD">
+  <meta name="twitter:description" content="Media pembelajaran interaktif IPAS kelas 5 SD tentang Sistem Pencernaan Manusia.">
+  <meta name="twitter:image" content="assets/img/og-image.svg">
+  <title>Petualangan Sistem Pencernaan | Media Belajar IPAS Kelas 5 SD</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <noscript>
+    <div style="padding:18px;background:#FFC93C;color:#2D3047;text-align:center;font-weight:800">
+      Halo! Petualangan Sistem Pencernaan membutuhkan JavaScript agar materi interaktif dan game dapat berjalan. Silakan aktifkan JavaScript di browser kamu ya.
+    </div>
+  </noscript>
+  <!-- Elemen dekoratif latar melayang pelan -->
+  <div class="dekor-latar" aria-hidden="true">
+    <!-- Awan 1 -->
+    <svg class="dekor-item dekor-awan-1" viewBox="0 0 120 70" width="120" height="70">
+      <path d="M26 56h68c12 0 20-8 20-18 0-9-7-17-16-18-3-12-14-20-27-20-12 0-23 7-27 18-10 0-18 8-18 18s8 20 18 20z" fill="#FFFFFF"/>
+    </svg>
+    <!-- Awan 2 -->
+    <svg class="dekor-item dekor-awan-2" viewBox="0 0 120 70" width="120" height="70">
+      <path d="M26 56h68c12 0 20-8 20-18 0-9-7-17-16-18-3-12-14-20-27-20-12 0-23 7-27 18-10 0-18 8-18 18s8 20 18 20z" fill="#FFFFFF"/>
+    </svg>
+    <!-- Gelembung -->
+    <svg class="dekor-item dekor-gelembung-1" viewBox="0 0 40 40" width="40" height="40">
+      <circle cx="20" cy="20" r="16" fill="#2EC4B6" opacity="0.35"/>
+      <circle cx="14" cy="14" r="4" fill="#FFFFFF" opacity="0.8"/>
+    </svg>
+    <svg class="dekor-item dekor-gelembung-2" viewBox="0 0 40 40" width="40" height="40">
+      <circle cx="20" cy="20" r="15" fill="#FF8FAB" opacity="0.35"/>
+      <circle cx="14" cy="14" r="3.5" fill="#FFFFFF" opacity="0.8"/>
+    </svg>
+    <!-- Apel -->
+    <svg class="dekor-item dekor-apel" viewBox="0 0 60 60" width="60" height="60">
+      <circle cx="30" cy="34" r="18" fill="#EF476F" stroke="#2D3047" stroke-width="3"/>
+      <path d="M30 16c2-6 5-9 8-10" fill="none" stroke="#2D3047" stroke-width="3" stroke-linecap="round"/>
+      <path d="M31 15c7-5 15-3 17 3-7 3-13 2-17-3z" fill="#2BB673" stroke="#2D3047" stroke-width="2.5"/>
+    </svg>
+    <!-- Wortel -->
+    <svg class="dekor-item dekor-wortel" viewBox="0 0 60 60" width="60" height="60">
+      <path d="M22 18h16l-6 34c-.6 3-3.4 3-4 0L22 18z" fill="#FF7A59" stroke="#2D3047" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M30 18c-3-7-8-10-12-9M30 18c0-8 2-12 5-13M30 18c4-6 9-8 12-7" fill="none" stroke="#2BB673" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <!-- Roti -->
+    <svg class="dekor-item dekor-roti" viewBox="0 0 60 60" width="60" height="60">
+      <path d="M12 24c0-9 8-14 18-14s18 5 18 14c0 4-2 7-5 9v13c0 3-3 6-6 6H23c-3 0-6-3-6-6V33c-3-2-5-5-5-9z" fill="#FFC93C" stroke="#2D3047" stroke-width="3"/>
+      <rect x="21" y="26" width="18" height="19" rx="3" fill="#FFF8E7"/>
+    </svg>
+    <!-- Susu -->
+    <svg class="dekor-item dekor-susu" viewBox="0 0 60 60" width="60" height="60">
+      <rect x="17" y="18" width="26" height="34" rx="4" fill="#FFFFFF" stroke="#2D3047" stroke-width="3"/>
+      <path d="M17 18l6-10h14l6 10" fill="#2EC4B6" stroke="#2D3047" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="17" y="30" width="26" height="11" fill="#2EC4B6" opacity="0.6"/>
+    </svg>
+    <!-- Pisang -->
+    <svg class="dekor-item dekor-pisang" viewBox="0 0 60 60" width="60" height="60">
+      <path d="M14 38c12 12 30 6 36-14 2-6-3-10-7-5-5 12-16 17-26 11-5-3-8 4-3 8z" fill="#FFC93C" stroke="#2D3047" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <!-- Brokoli -->
+    <svg class="dekor-item dekor-brokoli" viewBox="0 0 60 60" width="60" height="60">
+      <path d="M25 32h10l-2 19h-6l-2-19z" fill="#2EC4B6" stroke="#2D3047" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="22" cy="24" r="9" fill="#2BB673" stroke="#2D3047" stroke-width="3"/>
+      <circle cx="38" cy="24" r="9" fill="#2BB673" stroke="#2D3047" stroke-width="3"/>
+      <circle cx="30" cy="18" r="10" fill="#2BB673" stroke="#2D3047" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <!-- Header tetap -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#beranda" class="brand" aria-label="Beranda Petualangan Sistem Pencernaan">
+        <img src="assets/img/logo.svg" alt="Logo Petualangan Sistem Pencernaan" class="brand-logo" width="52" height="52">
+      </a>
+
+      <nav class="nav-desktop" aria-label="Menu utama">
+        <a href="#beranda" class="nav-link" data-page="beranda">
+          <svg class="nav-ikon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9z" fill="currentColor"/>
+          </svg>
+          <span>Beranda</span>
+        </a>
+        <a href="#tujuan" class="nav-link" data-page="tujuan">
+          <svg class="nav-ikon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="12" cy="12" r="4" fill="currentColor"/>
+          </svg>
+          <span>Tujuan</span>
+        </a>
+        <a href="#materi" class="nav-link" data-page="materi">
+          <svg class="nav-ikon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 1-2-2V5zm9-2h5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-5V3z" fill="currentColor"/>
+          </svg>
+          <span>Materi</span>
+        </a>
+        <a href="#uji" class="nav-link" data-page="uji">
+          <svg class="nav-ikon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8h12a4 4 0 0 1 4 4v4a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-4a4 4 0 0 1 4-4z" fill="currentColor"/>
+          </svg>
+          <span>Uji Pemahaman</span>
+        </a>
+        <a href="#profil" class="nav-link" data-page="profil">
+          <svg class="nav-ikon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" fill="currentColor"/>
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6" fill="currentColor"/>
+          </svg>
+          <span>Profil</span>
+        </a>
+      </nav>
+
+      <div class="kontrol-audio-grup">
+        <button type="button" id="btn-musik" class="btn-musik" aria-pressed="false" aria-label="Nyalakan atau matikan suara dan musik">
+          <svg class="nav-ikon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6.5" cy="18" r="3" fill="currentColor"/>
+            <circle cx="16.5" cy="16" r="3" fill="currentColor"/>
+          </svg>
+          <span class="btn-musik-teks" id="btn-musik-teks">Suara: Mati</span>
+        </button>
+
+        <div class="volume-wrap">
+          <label for="slider-volume" class="sr-only">Atur volume suara</label>
+          <input type="range" id="slider-volume" class="slider-volume" min="0" max="100" value="40" aria-label="Atur volume suara">
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress bar belajar -->
+    <div class="progress-wrap" aria-label="Progres belajar">
+      <span class="progress-label" id="progress-label">Progres Belajar: 20%</span>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten utama -->
+  <main class="site-main">
+    <!-- HALAMAN 1: BERANDA (TAHAP 2) -->
+    <section id="page-beranda" class="halaman aktif" aria-labelledby="judul-beranda">
+      <div class="hero-beranda">
+        <div class="hero-teks">
+          <h1 id="judul-beranda" class="hero-judul" aria-label="Petualangan Sistem Pencernaan">
+            <span class="judul-kata" aria-hidden="true">
+              <span class="huruf-warna huruf-coral" style="animation-delay:0.03s">P</span><span class="huruf-warna huruf-tosca" style="animation-delay:0.06s">e</span><span class="huruf-warna huruf-ungu" style="animation-delay:0.09s">t</span><span class="huruf-warna huruf-pink" style="animation-delay:0.12s">u</span><span class="huruf-warna huruf-coral" style="animation-delay:0.15s">a</span><span class="huruf-warna huruf-tosca" style="animation-delay:0.18s">l</span><span class="huruf-warna huruf-ungu" style="animation-delay:0.21s">a</span><span class="huruf-warna huruf-pink" style="animation-delay:0.24s">n</span><span class="huruf-warna huruf-coral" style="animation-delay:0.27s">g</span><span class="huruf-warna huruf-tosca" style="animation-delay:0.30s">a</span><span class="huruf-warna huruf-ungu" style="animation-delay:0.33s">n</span>
+            </span>
+            <span class="judul-kata" aria-hidden="true">
+              <span class="huruf-warna huruf-teks" style="animation-delay:0.36s">S</span><span class="huruf-warna huruf-coral" style="animation-delay:0.39s">i</span><span class="huruf-warna huruf-tosca" style="animation-delay:0.42s">s</span><span class="huruf-warna huruf-ungu" style="animation-delay:0.45s">t</span><span class="huruf-warna huruf-pink" style="animation-delay:0.48s">e</span><span class="huruf-warna huruf-teks" style="animation-delay:0.51s">m</span>
+            </span>
+            <span class="judul-kata" aria-hidden="true">
+              <span class="huruf-warna huruf-ungu" style="animation-delay:0.54s">P</span><span class="huruf-warna huruf-coral" style="animation-delay:0.57s">e</span><span class="huruf-warna huruf-tosca" style="animation-delay:0.60s">n</span><span class="huruf-warna huruf-pink" style="animation-delay:0.63s">c</span><span class="huruf-warna huruf-ungu" style="animation-delay:0.66s">e</span><span class="huruf-warna huruf-coral" style="animation-delay:0.69s">r</span><span class="huruf-warna huruf-tosca" style="animation-delay:0.72s">n</span><span class="huruf-warna huruf-pink" style="animation-delay:0.75s">a</span><span class="huruf-warna huruf-ungu" style="animation-delay:0.78s">a</span><span class="huruf-warna huruf-coral" style="animation-delay:0.81s">n</span>
+            </span>
+          </h1>
+
+          <p class="hero-subjudul">
+            Ikuti perjalanan makanan dari mulut sampai ke ujung perjalanannya. Yuk, jadi detektif pencernaan!
+          </p>
+
+          <div class="hero-aksi">
+            <a href="#tujuan" class="btn btn-coral btn-denyut">Mulai Belajar</a>
+            <a href="#uji" class="btn btn-ungu btn-kecil">Langsung ke Uji Pemahaman</a>
+          </div>
+
+          <div class="lambi-bar">
+            <img src="assets/img/lambi.svg" alt="Maskot Lambi si lambung ceria" class="lambi-ikon" width="74" height="74">
+            <div class="balon-ucapan">
+              Halo teman-teman! Aku Lambi. Yuk belajar bersama!
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            src="assets/img/sistem-pencernaan-lengkap.jpg"
+            alt="Ilustrasi sistem pencernaan manusia: mulut, kerongkongan, lambung, usus halus, usus besar, rektum, dan anus"
+            class="hero-ilustrasi hero-ilustrasi-buku"
+            width="560"
+            height="560"
+            fetchpriority="high"
+          >
+        </div>
+      </div>
+
+      <!-- Tiga kartu info yang dapat diklik -->
+      <div class="grid-info">
+        <a href="#tujuan" class="kartu-info kartu-info-tujuan">
+          <div class="info-ikon-kotak bg-tosca-lembut" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="#1F9A8E" stroke-width="2.5"/>
+              <circle cx="12" cy="12" r="4" fill="#1F9A8E"/>
+            </svg>
+          </div>
+          <h2>5 Tujuan Belajar</h2>
+          <p>Kenali target belajarmu sebelum petualangan dimulai.</p>
+        </a>
+
+        <a href="#materi" class="kartu-info kartu-info-materi">
+          <div class="info-ikon-kotak bg-coral-lembut" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24">
+              <path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 1-2-2V5zm9-2h5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-5V3z" fill="#D95738"/>
+            </svg>
+          </div>
+          <h2>Materi Seru</h2>
+          <p>Jelajahi setiap organ pencernaan dengan ilustrasi menarik.</p>
+        </a>
+
+        <a href="#uji" class="kartu-info kartu-info-uji">
+          <div class="info-ikon-kotak bg-ungu-lembut" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24">
+              <path d="M6 8h12a4 4 0 0 1 4 4v4a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-4a4 4 0 0 1 4-4z" fill="#5E4EE0"/>
+            </svg>
+          </div>
+          <h2>6 Game Seru</h2>
+          <p>Uji pemahamanmu lewat permainan interaktif berhadiah bintang.</p>
+        </a>
+      </div>
+
+      <!-- Kotak Cara Belajar 4 langkah -->
+      <section class="cara-belajar" aria-labelledby="judul-cara-belajar">
+        <h2 id="judul-cara-belajar" class="cara-belajar-judul">Cara Belajar</h2>
+        <div class="langkah-grid">
+          <div class="langkah-item">
+            <span class="langkah-nomor">1</span>
+            <svg class="langkah-ikon" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="18" fill="#D7F5F2" stroke="#1F9A8E" stroke-width="3"/>
+              <circle cx="24" cy="24" r="8" fill="#1F9A8E"/>
+            </svg>
+            <p class="langkah-teks">Baca tujuan</p>
+          </div>
+          <div class="langkah-item">
+            <span class="langkah-nomor">2</span>
+            <svg class="langkah-ikon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="8" y="10" width="14" height="28" rx="4" fill="#FFE2DA" stroke="#D95738" stroke-width="3"/>
+              <rect x="26" y="10" width="14" height="28" rx="4" fill="#FFE2DA" stroke="#D95738" stroke-width="3"/>
+            </svg>
+            <p class="langkah-teks">Pelajari materi</p>
+          </div>
+          <div class="langkah-item">
+            <span class="langkah-nomor">3</span>
+            <svg class="langkah-ikon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="8" y="14" width="32" height="20" rx="10" fill="#E7E4FD" stroke="#5E4EE0" stroke-width="3"/>
+              <circle cx="18" cy="24" r="3" fill="#5E4EE0"/>
+              <circle cx="30" cy="24" r="3" fill="#5E4EE0"/>
+            </svg>
+            <p class="langkah-teks">Main game</p>
+          </div>
+          <div class="langkah-item">
+            <span class="langkah-nomor">4</span>
+            <svg class="langkah-ikon" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 7l5 10 11 1.6-8 7.8 1.9 11-9.9-5.2-9.9 5.2 1.9-11-8-7.8L19 17z" fill="#FFC93C" stroke="#D49E15" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <p class="langkah-teks">Kumpulkan bintang</p>
+          </div>
+        </div>
+      </section>
+
+      <p class="tip-musik">Tip: nyalakan musik dengan tombol di pojok atas.</p>
+    </section>
+
+    <!-- HALAMAN 2: TUJUAN PEMBELAJARAN (TAHAP 3) -->
+    <section id="page-tujuan" class="halaman" aria-labelledby="judul-tujuan">
+      <div class="tujuan-kepala">
+        <div class="tujuan-judul-grup">
+          <div class="tujuan-judul-bar">
+            <svg class="tujuan-ikon-target" viewBox="0 0 56 56" aria-hidden="true">
+              <circle cx="28" cy="28" r="24" fill="#D7F5F2" stroke="#1F9A8E" stroke-width="3.5"/>
+              <circle cx="28" cy="28" r="15" fill="#FFFFFF" stroke="#FF7A59" stroke-width="3.5"/>
+              <circle cx="28" cy="28" r="7" fill="#FFC93C" stroke="#2D3047" stroke-width="3"/>
+            </svg>
+            <h1 id="judul-tujuan">Tujuan Pembelajaran</h1>
+          </div>
+          <p id="tujuan-pengantar" class="tujuan-pengantar">
+            Setelah mempelajari materi dan bermain game, kamu diharapkan mampu:
+          </p>
+        </div>
+
+        <div class="lambi-bar">
+          <img src="assets/img/lambi.svg" alt="Maskot Lambi si lambung ceria" class="lambi-ikon" width="74" height="74" loading="lazy">
+          <div id="tujuan-ucapan-lambi" class="balon-ucapan">
+            Ini yang akan kamu kuasai!
+          </div>
+        </div>
+      </div>
+
+      <div id="tujuan-daftar" class="tujuan-daftar"></div>
+
+      <div class="tujuan-aksi">
+        <a href="#beranda" class="btn btn-kuning btn-kecil">Kembali ke Beranda</a>
+        <a href="#materi" class="btn btn-coral">Lanjut ke Materi</a>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: MATERI PEMBELAJARAN (TAHAP 4) -->
+    <section id="page-materi" class="halaman" aria-labelledby="judul-materi">
+      <div class="materi-kepala">
+        <div class="materi-judul-bar">
+          <h1 id="judul-materi">Materi Pembelajaran</h1>
+          <span id="materi-badge" class="materi-bagian-badge">Bagian 1 dari 7</span>
+        </div>
+
+        <div id="materi-stepper" class="stepper-bar" role="tablist" aria-label="Pilih bagian materi"></div>
+
+        <div class="materi-progres-track" aria-hidden="true">
+          <div id="materi-progres-fill" class="materi-progres-fill"></div>
+        </div>
+      </div>
+
+      <div id="materi-wadah" class="materi-wadah"></div>
+
+      <div class="materi-bawah-info">
+        <div class="kotak-fakta-seru">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" style="flex-shrink:0">
+            <circle cx="18" cy="18" r="16" fill="#FFC93C" stroke="#2D3047" stroke-width="2.5"/>
+            <path d="M18 10v10m0 4v2" stroke="#2D3047" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="fakta-seru-judul">Fakta Seru</div>
+            <p id="materi-fakta-seru" style="margin:0"></p>
+          </div>
+        </div>
+
+        <div class="lambi-bar">
+          <img src="assets/img/lambi.svg" alt="Maskot Lambi si lambung ceria" class="lambi-ikon" width="74" height="74" loading="lazy">
+          <div id="materi-ucapan-lambi" class="balon-ucapan"></div>
+        </div>
+      </div>
+
+      <div class="materi-nav-bawah">
+        <button type="button" id="btn-materi-prev" class="btn btn-kuning btn-kecil">Sebelumnya</button>
+        <button type="button" id="btn-materi-next" class="btn btn-coral">Selanjutnya</button>
+        <a href="#uji" id="btn-materi-uji" class="btn btn-ungu" style="display:none">Lanjut ke Uji Pemahaman</a>
+      </div>
+    </section>
+
+    <!-- HALAMAN 4: UJI PEMAHAMAN (TAHAP 5) -->
+    <section id="page-uji" class="halaman" aria-labelledby="judul-uji">
+      <div id="uji-wadah"></div>
+    </section>
+
+    <!-- HALAMAN 5: PROFIL PENGEMBANG (TAHAP 8) -->
+    <section id="page-profil" class="halaman" aria-labelledby="judul-profil">
+      <div id="profil-wadah"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <span>Petualangan Sistem Pencernaan | Media Pembelajaran IPAS Kelas 5 SD</span>
+    <button type="button" id="btn-hapus-progres" class="btn-hapus-progres">Hapus Progres</button>
+  </footer>
+
+  <!-- Navigasi bawah khusus layar HP -->
+  <nav class="nav-mobile" aria-label="Menu utama HP">
+    <a href="#beranda" class="nav-mobile-link" data-page="beranda">
+      <svg class="nav-ikon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9z" fill="currentColor"/>
+      </svg>
+      <span>Beranda</span>
+    </a>
+    <a href="#tujuan" class="nav-mobile-link" data-page="tujuan">
+      <svg class="nav-ikon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="12" cy="12" r="4" fill="currentColor"/>
+      </svg>
+      <span>Tujuan</span>
+    </a>
+    <a href="#materi" class="nav-mobile-link" data-page="materi">
+      <svg class="nav-ikon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 1-2-2V5zm9-2h5a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-5V3z" fill="currentColor"/>
+      </svg>
+      <span>Materi</span>
+    </a>
+    <a href="#uji" class="nav-mobile-link" data-page="uji">
+      <svg class="nav-ikon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 8h12a4 4 0 0 1 4 4v4a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-4a4 4 0 0 1 4-4z" fill="currentColor"/>
+      </svg>
+      <span>Uji</span>
+    </a>
+    <a href="#profil" class="nav-mobile-link" data-page="profil">
+      <svg class="nav-ikon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" fill="currentColor"/>
+        <path d="M4 20c0-4 4-6 8-6s8 2 8 6" fill="currentColor"/>
+      </svg>
+      <span>Profil</span>
+    </a>
+  </nav>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

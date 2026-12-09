@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" width="560" height="480">
+  <!-- Latar lingkaran lembut di belakang ilustrasi -->
+  <circle cx="245" cy="245" r="205" fill="#FFC93C" opacity="0.22"/>
+  <circle cx="245" cy="245" r="165" fill="#2EC4B6" opacity="0.16"/>
+
+  <!-- Bayangan lantai -->
+  <ellipse cx="235" cy="446" rx="145" ry="16" fill="#2D3047" opacity="0.1"/>
+  <ellipse cx="450" cy="442" rx="60" ry="11" fill="#2D3047" opacity="0.1"/>
+
+  <!-- Sosok anak tersenyum -->
+  <!-- Rambut belakang -->
+  <path d="M172 110c0-38 28-64 64-64s64 26 64 64v22H172v-22z" fill="#2D3047"/>
+  <!-- Kaki dan celana -->
+  <rect x="192" y="348" width="32" height="84" rx="14" fill="#7B6CF6" stroke="#2D3047" stroke-width="4.5"/>
+  <rect x="246" y="348" width="32" height="84" rx="14" fill="#7B6CF6" stroke="#2D3047" stroke-width="4.5"/>
+  <!-- Sepatu -->
+  <rect x="184" y="416" width="46" height="24" rx="12" fill="#FF7A59" stroke="#2D3047" stroke-width="4.5"/>
+  <rect x="242" y="416" width="46" height="24" rx="12" fill="#FF7A59" stroke="#2D3047" stroke-width="4.5"/>
+
+  <!-- Badan (baju transparan memperlihatkan jalur pencernaan) -->
+  <path d="M164 176c0-18 14-32 32-32h80c18 0 32 14 32 32l12 162c1 14-10 26-24 26H176c-14 0-25-12-24-26l12-162z" fill="#FFFFFF" fill-opacity="0.88" stroke="#2D3047" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Kerah baju -->
+  <path d="M210 144c10 14 42 14 52 0" fill="none" stroke="#2EC4B6" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Kepala dan wajah anak -->
+  <circle cx="236" cy="102" r="52" fill="#FFD6B0" stroke="#2D3047" stroke-width="4.5"/>
+  <!-- Rambut depan -->
+  <path d="M184 96c6-30 28-46 54-46 28 0 48 16 52 44-16-14-34-18-52-18-20 0-36 6-54 20z" fill="#2D3047"/>
+  <!-- Telinga -->
+  <circle cx="182" cy="106" r="10" fill="#FFD6B0" stroke="#2D3047" stroke-width="4"/>
+  <circle cx="290" cy="106" r="10" fill="#FFD6B0" stroke="#2D3047" stroke-width="4"/>
+  <!-- Mata -->
+  <circle cx="216" cy="100" r="6" fill="#2D3047"/>
+  <circle cx="256" cy="100" r="6" fill="#2D3047"/>
+  <circle cx="218" cy="98" r="2" fill="#FFFFFF"/>
+  <circle cx="258" cy="98" r="2" fill="#FFFFFF"/>
+  <!-- Pipi -->
+  <ellipse cx="203" cy="112" rx="7" ry="4" fill="#FF8FAB" opacity="0.7"/>
+  <ellipse cx="269" cy="112" rx="7" ry="4" fill="#FF8FAB" opacity="0.7"/>
+  <!-- Mulut terbuka tersenyum -->
+  <path d="M222 120c6 10 22 10 28 0z" fill="#EF476F" stroke="#2D3047" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Jalur pencernaan di dalam siluet transparan -->
+  <!-- Kerongkongan -->
+  <path d="M236 132v56" fill="none" stroke="#FF7A59" stroke-width="11" stroke-linecap="round"/>
+  <!-- Lambung -->
+  <path d="M236 188c16 0 28 12 28 27 0 17-14 29-31 29-14 0-24-7-28-17" fill="#FF8FAB" stroke="#2D3047" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Usus halus -->
+  <path d="M214 256c0-8 44-8 44 2s-44 8-44 18 44 8 44 18-44 8-44 18" fill="none" stroke="#FFC93C" stroke-width="11" stroke-linecap="round"/>
+  <!-- Usus besar -->
+  <path d="M204 328v-68c0-10 8-18 18-18h30c10 0 18 8 18 18v62c0 10-8 18-18 18h-16" fill="none" stroke="#2EC4B6" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+
+  <!-- Lengan kiri memegang apel -->
+  <path d="M168 184c-26 16-42 36-38 56 3 12 16 16 26 8l18-20" fill="#FFD6B0" stroke="#2D3047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Apel merah -->
+  <circle cx="128" cy="222" r="22" fill="#EF476F" stroke="#2D3047" stroke-width="4"/>
+  <path d="M128 200c2-8 6-12 10-14" fill="none" stroke="#2D3047" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M130 197c8-6 18-4 20 3-8 4-15 3-20-3z" fill="#2BB673" stroke="#2D3047" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Lengan kanan memegang roti -->
+  <path d="M304 184c26 16 42 36 38 56-3 12-16 16-26 8l-18-20" fill="#FFD6B0" stroke="#2D3047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Roti gandum -->
+  <path d="M324 214c0-12 12-20 26-20s26 8 26 20c0 6-3 10-7 12v14c0 5-4 9-9 9h-20c-5 0-9-4-9-9v-14c-4-2-7-6-7-12z" fill="#FFC93C" stroke="#2D3047" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M336 218h28v24h-28z" fill="#FFF8E7" opacity="0.75"/>
+
+  <!-- Lambi melambai di samping kanan -->
+  <g transform="translate(362, 268) scale(0.76)">
+    <!-- Badan Lambi -->
+    <path d="M84 30c0-10 7-17 16-17s16 7 16 17v14c33 3 60 27 63 63 3 39-24 72-66 72-31 0-55-14-66-35-7-13-4-29 8-36 10-6 21-1 25 10 4 11 14 17 28 17 20 0 34-14 34-31 0-20-17-34-41-34-10 0-17-7-17-17V30z" fill="#FF8FAB" stroke="#2D3047" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Tangan melambai ke atas -->
+    <path d="M52 108c-20-16-28-36-20-50 6-9 18-8 22 2 4 10 4 22 10 31" fill="#FF8FAB" stroke="#2D3047" stroke-width="5" stroke-linecap="round"/>
+    <!-- Mata -->
+    <circle cx="96" cy="96" r="11" fill="#2D3047"/>
+    <circle cx="134" cy="96" r="11" fill="#2D3047"/>
+    <circle cx="100" cy="91" r="4" fill="#FFFFFF"/>
+    <circle cx="138" cy="91" r="4" fill="#FFFFFF"/>
+    <!-- Pipi dan senyum -->
+    <ellipse cx="80" cy="112" rx="9" ry="5" fill="#FF7A59" opacity="0.65"/>
+    <ellipse cx="150" cy="112" rx="9" ry="5" fill="#FF7A59" opacity="0.65"/>
+    <path d="M100 116c7 11 23 11 30 0" fill="none" stroke="#2D3047" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

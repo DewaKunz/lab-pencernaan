@@ -1,0 +1,63 @@
+# Petualangan Sistem Pencernaan
+
+Media pembelajaran interaktif berbasis web untuk **siswa SD kelas 5** (usia 10–11 tahun) pada mata pelajaran **IPAS** dengan topik **Sistem Pencernaan Manusia**. Dibangun menggunakan HTML, CSS, dan JavaScript murni (vanilla) sehingga dapat langsung dibuka dari komputer maupun dihosting sebagai situs statis.
+
+## Tujuan dan Sasaran
+- **Tujuan:** Membantu siswa mengenal organ pencernaan, memahami fungsinya, mengurutkan jalur makanan, membedakan pencernaan mekanik dan kimiawi, serta menerapkan kebiasaan hidup sehat.
+- **Sasaran:** Siswa SD kelas 5, cocok digunakan mandiri di laptop/HP maupun dipresentasikan di layar proyektor kelas.
+
+## Daftar Fitur
+- **Beranda:** Hero interaktif dengan ilustrasi jalur pencernaan, maskot Lambi, 3 kartu ringkas, dan 4 langkah cara belajar.
+- **Tujuan Pembelajaran:** 5 tujuan belajar bernomor yang otomatis menyala dengan bintang emas dan lencana saat tercapai.
+- **Materi Pembelajaran (7 Bagian):** Pengenalan sistem pencernaan, peta jalur makanan interaktif, kartu balik organ, perbandingan mekanik vs kimiawi + mini game, animasi perjalanan sepotong nasi, kebiasaan sehat, serta rangkuman dan kotak video.
+- **Uji Pemahaman (6 Game):** Kuis Pintar, Benar atau Salah, Cocokkan Organ, Susun Jalur Makanan, Siapa Aku?, dan Misi Makan Sehat, dilengkapi pusat hasil *Perjalananmu*, 5 lencana medali, layar selesai, dan cetak *Sertifikat Detektif Pencernaan*.
+- **Musik & Efek Suara:** Dibuat dengan Web Audio API tanpa file MP3 eksternal, lengkap dengan pengatur volume dan tombol matikan suara.
+- **Profil Pengembang:** Biodata pembuat media, tentang media, petunjuk penggunaan, dan ucapan terima kasih.
+
+## Struktur Folder
+```text
+.
+├── index.html
+├── 404.html
+├── robots.txt
+├── README.md
+├── css/
+│   └── style.css
+├── js/
+│   ├── data.js       (data profil, materi, video, dan soal game)
+│   ├── app.js        (router hash, materi, tujuan, profil, progres)
+│   ├── audio.js      (musik latar dan efek suara Web Audio API)
+│   ├── effects.js    (konfeti canvas, ekspresi Lambi, efek animasi)
+│   └── games.js      (hub game, 6 modul game, layar akhir, sertifikat)
+└── assets/
+    └── img/
+        ├── favicon.svg
+        ├── hero-pencernaan.svg
+        ├── lambi.svg
+        └── og-image.svg
+```
+
+## Cara Membuka di Komputer
+Cukup klik dua kali file `index.html` atau buka lewat terminal:
+```bash
+open index.html
+```
+Web langsung berjalan tanpa perlu server, npm, atau proses build.
+
+## Cara Mengubah Konten (`js/data.js`)
+Semua data dapat diedit langsung di file `js/data.js`:
+1. **ID Video YouTube:** Ubah nilai `VIDEO_ID = ''` di baris paling atas `js/data.js` dengan ID video YouTube (contoh: `'dQw4w9WgXcQ'`).
+2. **Data Profil & Foto:** Ubah bagian `APP_DATA.profil` (`nama`, `nim`, `prodi`, `kampus`, `dosen`, `tahun`). Jika ingin menampilkan foto asli, simpan foto di `assets/img/foto.jpg` lalu ubah `foto: 'assets/img/foto.jpg'`.
+3. **Isi Materi & Soal Game:** Ubah teks pada `APP_DATA.tujuan`, `APP_DATA.materi`, dan `APP_DATA.uji` di `js/data.js`.
+
+## Cara Hosting Gratis
+### 1. Netlify Drop
+1. Buka situs [app.netlify.com/drop](https://app.netlify.com/drop).
+2. Tarik dan lepaskan folder proyek (atau file `petualangan-sistem-pencernaan.zip`) ke area unggah.
+3. Dalam beberapa detik, situs langsung aktif dengan tautan HTTPS.
+
+### 2. GitHub Pages
+1. Buat repositori baru di GitHub dan unggah seluruh isi folder proyek ke branch `main`.
+2. Buka **Settings > Pages**.
+3. Pada bagian **Build and deployment**, pilih **Deploy from a branch**, pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
+4. Tunggu 1–2 menit hingga tautan `https://username.github.io/nama-repo/` siap dibuka.

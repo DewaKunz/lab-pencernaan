@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <!-- Bayangan lantai -->
+  <ellipse cx="110" cy="198" rx="64" ry="12" fill="#2D3047" opacity="0.1"/>
+  <!-- Badan Lambi -->
+  <path d="M84 30c0-10 7-17 16-17s16 7 16 17v14c33 3 60 27 63 63 3 39-24 72-66 72-31 0-55-14-66-35-7-13-4-29 8-36 10-6 21-1 25 10 4 11 14 17 28 17 20 0 34-14 34-31 0-20-17-34-41-34-10 0-17-7-17-17V30z" fill="#FF8FAB" stroke="#2D3047" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Kilau lembut di perut Lambi -->
+  <path d="M135 66c14 7 23 20 24 37" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+  <!-- Tangan kiri melambai -->
+  <path d="M52 108c-16-12-26-26-22-39 3-9 13-10 18-3 5 8 7 19 14 27" fill="#FF8FAB" stroke="#2D3047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tangan kanan -->
+  <path d="M174 112c14 8 22 20 17 30-4 8-14 8-20 1" fill="#FF8FAB" stroke="#2D3047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mata besar -->
+  <circle cx="96" cy="96" r="11" fill="#2D3047"/>
+  <circle cx="134" cy="96" r="11" fill="#2D3047"/>
+  <circle cx="100" cy="91" r="4" fill="#FFFFFF"/>
+  <circle cx="138" cy="91" r="4" fill="#FFFFFF"/>
+  <circle cx="93" cy="100" r="2" fill="#FFFFFF"/>
+  <circle cx="131" cy="100" r="2" fill="#FFFFFF"/>
+  <!-- Pipi merona -->
+  <ellipse cx="80" cy="112" rx="9" ry="5" fill="#FF7A59" opacity="0.65"/>
+  <ellipse cx="150" cy="112" rx="9" ry="5" fill="#FF7A59" opacity="0.65"/>
+  <!-- Mulut tersenyum lebar -->
+  <path d="M100 116c7 11 23 11 30 0" fill="none" stroke="#2D3047" stroke-width="5" stroke-linecap="round"/>
+</svg>
