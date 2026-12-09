@@ -510,8 +510,7 @@ const APP_DATA = {
     kampus: 'Universitas Pendidikan Ganesha',
     dosen: 'Dr. Alexander H. Simamora, S.E., M.Pd',
     tahun: 2026,
-    // Isi dengan 'assets/img/foto.jpg' setelah menaruh file foto di folder assets/img/
-    foto: '',
+    foto: 'assets/img/foto.jpg',
     tentang: {
       tujuan: 'Membantu siswa memahami organ, fungsi, urutan jalur makanan, jenis pencernaan, dan cara menjaga kesehatan sistem pencernaan secara interaktif.',
       sasaran: 'Siswa SD Kelas 5 (usia 10-11 tahun), mata pelajaran IPAS.',
