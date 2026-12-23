@@ -3404,6 +3404,10 @@ body.mode-panggung {
 .panggung-atas { background: var(--putih); border-bottom: 0; }
 .panggung-progres { background: var(--putih); box-shadow: 0 5px 0 rgba(45, 48, 71, 0.1); }
 .brand-logo { width: 56px; height: 56px; object-fit: contain; }
+/* Nama web hanya tampil di halaman login siswa dan guru */
+.brand-judul { display: none; font: 800 1.7rem/1 'Baloo 2', 'Nunito', sans-serif; color: var(--teks); white-space: nowrap; }
+[data-halaman='masuk'] .brand-judul,
+[data-halaman='guru']:has(#form-guru) .brand-judul { display: block; }
 .nav-panggung .nav-link:nth-child(1).aktif { background: var(--coral); }
 .nav-panggung .nav-link:nth-child(2).aktif { background: var(--kuning); }
 .nav-panggung .nav-link:nth-child(3).aktif { background: var(--tosca); }
@@ -3595,6 +3599,7 @@ body.mode-panggung {
   .panggung::before { position: fixed; }
   .panggung-tengah { z-index: 5; }
   .btn-siswa { max-width: 34vw; padding: 4px 10px; }
+  .brand-judul { font-size: clamp(1rem, 4.6vw, 1.3rem); }
   .hero-teks { padding: 18px 16px; }
   .masuk-panggung { height: auto; flex-wrap: wrap; gap: 10px; }
   .masuk-kartu { order: -1; width: 100%; max-width: 480px; padding: 18px; }
