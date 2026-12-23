@@ -26,9 +26,10 @@ Aturan ini berlaku di atas semua prompt lain. Jika sebuah prompt bertentangan de
 
 ## 3. ATURAN TEKNIS
 
-- Hanya **HTML, CSS, dan JavaScript biasa (vanilla)**. Tanpa framework, tanpa npm, tanpa bundler, tanpa backend, tanpa database.
-- Seluruh situs dalam **satu `index.html`** dengan perpindahan halaman memakai hash: `#beranda`, `#tujuan`, `#materi`, `#uji`, `#profil`. Hash yang tidak dikenal kembali ke `#beranda`.
+- Hanya **HTML, CSS, dan JavaScript biasa (vanilla)**. Tanpa framework, tanpa npm, tanpa bundler. **Pengecualian backend:** folder `api/` (fungsi Vercel tanpa library) dan satu database Redis, khusus untuk menyimpan hasil siswa dan ruang guru.
+- Seluruh situs dalam **satu `index.html`** dengan perpindahan halaman memakai hash: `#masuk`, `#guru`, `#beranda`, `#tujuan`, `#materi`, `#uji`, `#profil`. Hash yang tidak dikenal kembali ke `#beranda`. Siswa yang belum mengisi nama dan kelas diarahkan ke `#masuk`. Asesmen Diagnostik adalah nomor 0 di dalam `#materi`.
 - Situs harus berjalan ketika **`index.html` dibuka langsung** (file://) dan ketika dihosting. Karena itu:
+  - Pengiriman hasil dan ruang guru hanya jalan di alamat web; bagian belajar tetap jalan tanpa internet.
   - **Dilarang memakai `fetch()` untuk file lokal** dan dilarang memakai ES module `import` yang butuh server.
   - Semua data (materi, soal, teks tujuan, data profil) disimpan di `js/data.js` sebagai objek JavaScript.
 - Semua path **relatif** (`css/style.css`, bukan `/css/style.css`). Nama file huruf kecil, tanpa spasi.
@@ -36,17 +37,18 @@ Aturan ini berlaku di atas semua prompt lain. Jika sebuah prompt bertentangan de
   ```
   index.html
   css/style.css
-  js/data.js   js/app.js   js/audio.js   js/effects.js   js/games.js
+  js/data.js   js/app.js   js/audio.js   js/effects.js   js/akun.js   js/games.js
+  api/_penyimpanan.js   api/hasil.js   api/guru.js
   assets/img/
   README.md
   ```
-- Library eksternal **tidak boleh dipakai**, kecuali Google Fonts (Baloo 2 untuk judul, Nunito untuk isi, dengan font cadangan sistem) dan embed video YouTube.
-- Semua gambar dibuat sebagai **SVG buatan sendiri** (inline atau di `assets/img/`). Dilarang mengambil gambar, ikon, suara, atau font dari internet kecuali yang disebut di atas. Gambar hasil generator wajib disimpan lokal.
+- Library eksternal **tidak boleh dipakai**, kecuali Google Fonts (Baloo 2 untuk judul, Nunito untuk isi, dengan font cadangan sistem).
+- Semua gambar dibuat sebagai **SVG buatan sendiri** (inline atau di `assets/img/`). Dilarang mengambil gambar, ikon, suara, atau font dari internet kecuali yang disebut di atas. Gambar hasil generator wajib disimpan lokal. **Pengecualian:** tokoh, ornamen, latar, dan logo berupa gambar WebP hasil render model 3D buatan sendiri di `assets/img/`.
 - Suara dan musik dibuat dengan **Web Audio API** (tanpa file mp3). Musik hanya mulai setelah pengguna menekan tombol (aturan autoplay browser), volume rendah, dan bisa dimatikan.
 - `localStorage` selalu dibungkus **try/catch** dan harus ada cadangan jika tidak tersedia.
 - Dilarang memakai `alert()`, `confirm()`, dan `prompt()` bawaan browser. Buat dialog sendiri yang bertema ceria.
 - Kode harus rapi: komentar singkat berbahasa Indonesia, nama fungsi jelas, tidak ada kode mati, tidak ada `console.log` sisa debug, tidak ada variabel global berantakan.
-- Tidak boleh ada data pribadi, kunci rahasia, atau tracking/analitik.
+- Tidak boleh ada kunci rahasia atau tracking/analitik. Data siswa yang disimpan hanya nama, kelas, dan hasil belajar. Kata sandi guru hanya ada di pengaturan Vercel, tidak pernah di kode.
 
 ## 4. DESAIN (konsisten di semua halaman)
 
@@ -55,7 +57,7 @@ Aturan ini berlaku di atas semua prompt lain. Jika sebuah prompt bertentangan de
 - Jangan menambah warna di luar palet ini kecuali sebagai variasi tipis (lebih terang/gelap) dari warna yang ada.
 - Tampilan **ceria, ramah anak, kartun**: sudut membulat, bayangan lembut, tombol pill besar bergaya 3D, ilustrasi berwarna cerah.
 - Ukuran: teks isi **minimal 18px**, judul 32-48px, area sentuh tombol **minimal 48px**.
-- Maskot tetap **Lambi** (lambung kartun berwarna pink). Jangan mengganti karakter, nama, atau gayanya.
+- Maskot tetap **Lambi** (lambung kartun berwarna pink). Jangan mengganti karakter, nama, atau gayanya. Tokoh pendamping: Budi, Sinta, dan Aisyah (anak SD bergaya figur balok).
 - Animasi halus dan tidak berlebihan. Wajib menghormati `prefers-reduced-motion`.
 - Responsif: harus rapi di lebar **360, 390, 768, 1024, 1280, 1920 px**. Tidak boleh ada scroll horizontal, teks terpotong, atau elemen bertumpuk. Di HP, menu berpindah ke bar bawah.
 - Aksesibilitas: `lang="id"`, bisa dioperasikan dengan keyboard (Tab/Enter) dengan focus ring jelas, `aria-label` pada tombol ikon, `alt` pada gambar penting, kontras warna cukup.
@@ -66,12 +68,13 @@ Aturan ini berlaku di atas semua prompt lain. Jika sebuah prompt bertentangan de
 - Nada hangat dan menyemangati. **Dilarang** kata kasar, menakutkan, menyalahkan anak, atau humor yang tidak pantas untuk anak SD. Pesan untuk jawaban salah harus menyemangati ("Hampir benar, coba lagi ya!").
 - **Kebenaran ilmiah wajib dijaga.** Urutan jalur makanan yang benar: mulut, kerongkongan, lambung, usus halus, usus besar, rektum, anus. Penyerapan sari makanan di usus halus. Penyerapan air di usus besar. Kerongkongan hanya mengantar makanan. Pencernaan mekanik = makanan dihaluskan secara fisik; pencernaan kimiawi = diubah oleh enzim/cairan pencernaan.
 - Jika kamu ragu pada sebuah fakta, **tulis keraguan itu di laporan**, jangan mengarang. Jangan menambah angka atau klaim ilmiah yang tidak ada di materi dari saya.
-- Tidak ada teks "Lorem ipsum" dan tidak ada placeholder yang terlupa. Placeholder yang sengaja (data profil, ID video YouTube) harus ada di `js/data.js` dan jelas mudah diganti.
+- Tidak ada teks "Lorem ipsum" dan tidak ada placeholder yang terlupa. Placeholder yang sengaja (data profil) harus ada di `js/data.js` dan jelas mudah diganti.
 
 ## 6. FITUR YANG WAJIB ADA (jangan hilangkan)
 
-- Lima menu: Beranda, Tujuan Pembelajaran, Materi Pembelajaran, Uji Pemahaman, Profil Pengembang.
+- Enam menu: Beranda, Tujuan Pembelajaran, Asesmen Diagnostik, Materi Pembelajaran, Uji Pemahaman, Profil Pengembang.
 - Halaman **Tujuan Pembelajaran** dengan 5 tujuan (wajib).
+- Halaman **Asesmen Diagnostik** setelah Tujuan: 5 soal, tanpa nilai, dengan saran materi.
 - Di akhir Materi ada tombol **"Lanjut ke Uji Pemahaman"** yang berfungsi.
 - Enam game di Uji Pemahaman: Kuis Pintar, Benar atau Salah, Cocokkan Organ, Susun Jalur Makanan, Siapa Aku?, Misi Makan Sehat.
 - Skor, bintang (0-3), lencana, dan layar hasil akhir.

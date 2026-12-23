@@ -8,14 +8,14 @@
   <meta property="og:title" content="Petualangan Sistem Pencernaan | Media Belajar IPAS Kelas 5 SD">
   <meta property="og:description" content="Ikuti perjalanan makanan dari mulut sampai ke ujung perjalanannya. Pelajari materi interaktif dan mainkan 6 game seru!">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/og-image.svg">
+  <meta property="og:image" content="assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Petualangan Sistem Pencernaan | Media Belajar IPAS Kelas 5 SD">
   <meta name="twitter:description" content="Media pembelajaran interaktif IPAS kelas 5 SD tentang Sistem Pencernaan Manusia.">
-  <meta name="twitter:image" content="assets/img/og-image.svg">
+  <meta name="twitter:image" content="assets/img/og-image.jpg">
   <title>Petualangan Sistem Pencernaan | Media Belajar IPAS Kelas 5 SD</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/img/ikon-180.png">
+  <link rel="apple-touch-icon" href="assets/img/ikon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -29,29 +29,24 @@
   </noscript>
 
   <div id="panggung" class="panggung">
-    <!-- Elemen dekoratif latar lembut -->
-    <div class="dekor-latar" aria-hidden="true">
-      <svg class="dekor-item dekor-awan-1" viewBox="0 0 120 70" width="120" height="70">
-        <path d="M26 56h68c12 0 20-8 20-18 0-9-7-17-16-18-3-12-14-20-27-20-12 0-23 7-27 18-10 0-18 8-18 18s8 20 18 20z" fill="#FFFFFF"/>
-      </svg>
-      <svg class="dekor-item dekor-awan-2" viewBox="0 0 120 70" width="120" height="70">
-        <path d="M26 56h68c12 0 20-8 20-18 0-9-7-17-16-18-3-12-14-20-27-20-12 0-23 7-27 18-10 0-18 8-18 18s8 20 18 20z" fill="#FFFFFF"/>
-      </svg>
-    </div>
-
     <!-- Bar Atas: Logo, 5 Menu Tab, dan Kontrol Suara -->
     <header class="panggung-atas">
       <a href="#beranda" class="brand" aria-label="Beranda Petualangan Sistem Pencernaan">
-        <img src="assets/img/logo.svg" alt="Logo Petualangan Sistem Pencernaan" class="brand-logo" width="48" height="48">
+        <img src="assets/img/logo.webp" alt="Logo Petualangan Sistem Pencernaan" class="brand-logo" width="48" height="48">
       </a>
 
       <nav class="nav-panggung" aria-label="Menu utama">
         <a href="#beranda" class="nav-link" data-page="beranda">Beranda</a>
         <a href="#tujuan" class="nav-link" data-page="tujuan">Tujuan</a>
         <a href="#materi" class="nav-link" data-page="materi">Materi</a>
-        <a href="#uji" class="nav-link" data-page="uji">Uji Pemahaman</a>
+        <a href="#uji" class="nav-link" data-page="uji">Uji<span class="nav-panjang"> Pemahaman</span></a>
         <a href="#profil" class="nav-link" data-page="profil">Profil</a>
       </nav>
+
+      <button type="button" id="btn-siswa" class="btn-siswa" hidden>
+        <span></span>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
 
       <div class="kontrol-audio-grup">
         <button type="button" id="btn-musik" class="btn-musik" aria-pressed="false" aria-label="Nyalakan atau matikan suara dan musik">
@@ -80,8 +75,18 @@
 
     <!-- Area Konten Utama (1 Layar Penuh Tanpa Scroll) -->
     <main class="panggung-tengah">
+      <!-- MASUK SISWA: nama dan kelas -->
+      <section id="page-masuk" class="halaman" aria-labelledby="judul-masuk">
+        <div id="masuk-wadah" class="masuk-panggung"></div>
+      </section>
+
+      <!-- RUANG GURU: rekap hasil siswa -->
+      <section id="page-guru" class="halaman" aria-labelledby="judul-guru">
+        <div id="guru-wadah"></div>
+      </section>
+
       <!-- HALAMAN 1: BERANDA -->
-      <section id="page-beranda" class="halaman aktif" aria-labelledby="judul-beranda">
+      <section id="page-beranda" class="halaman" aria-labelledby="judul-beranda">
         <div class="hero-panggung">
           <div class="hero-teks">
             <h1 id="judul-beranda" class="hero-judul" aria-label="Petualangan Sistem Pencernaan">
@@ -121,6 +126,11 @@
               height="440"
               fetchpriority="high"
             >
+            <img src="assets/img/anak-budi-melambai.webp" alt="Budi, anak SD, melambaikan tangan" class="tokoh hero-tokoh-kiri" width="170" height="264">
+            <img src="assets/img/anak-sinta-makan.webp" alt="Sinta, anak SD, makan apel" class="tokoh hero-tokoh-kanan" width="160" height="281">
+            <img src="assets/img/ornamen-brokoli.webp" alt="" class="ornamen hero-ornamen-1" width="70" height="74">
+            <img src="assets/img/ornamen-wortel.webp" alt="" class="ornamen hero-ornamen-2" width="54" height="85">
+            <img src="assets/img/ornamen-air.webp" alt="" class="ornamen hero-ornamen-3" width="46" height="86">
           </div>
         </div>
       </section>
@@ -152,6 +162,14 @@
           </div>
 
           <div id="tujuan-daftar" class="tujuan-grid-5"></div>
+
+          <div class="tujuan-tokoh" aria-hidden="true">
+            <img src="assets/img/ornamen-buku.webp" alt="" class="ornamen" width="60" height="70">
+            <img src="assets/img/anak-budi-detektif.webp" alt="" class="tokoh" width="103" height="160">
+            <img src="assets/img/anak-aisyah-membaca.webp" alt="" class="tokoh" width="78" height="160">
+            <img src="assets/img/anak-sinta-melambai.webp" alt="" class="tokoh" width="107" height="160">
+            <img src="assets/img/ornamen-pensil.webp" alt="" class="ornamen" width="46" height="72">
+          </div>
         </div>
       </section>
 
@@ -192,6 +210,7 @@
   <script src="js/data.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/effects.js"></script>
+  <script src="js/akun.js"></script>
   <script src="js/games.js"></script>
   <script src="js/app.js"></script>
 </body>

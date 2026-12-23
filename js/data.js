@@ -1,5 +1,4 @@
 /* Data utama aplikasi disimpan sebagai objek JavaScript agar berjalan tanpa server */
-const VIDEO_ID = '';
 
 const APP_DATA = {
   judulAplikasi: 'Petualangan Sistem Pencernaan',
@@ -11,6 +10,12 @@ const APP_DATA = {
     tujuan: {
       judulTab: 'Tujuan Pembelajaran | Petualangan Sistem Pencernaan',
       progresDefault: 40
+    },
+    masuk: {
+      judulTab: 'Masuk | Petualangan Sistem Pencernaan'
+    },
+    guru: {
+      judulTab: 'Ruang Guru | Petualangan Sistem Pencernaan'
     },
     materi: {
       judulTab: 'Materi Pembelajaran | Petualangan Sistem Pencernaan',
@@ -63,6 +68,54 @@ const APP_DATA = {
         deskripsi: 'Menyebutkan kebiasaan baik agar perut dan usus tetap sehat.',
         warna: 'pink',
         ikon: 'sehat'
+      }
+    ]
+  },
+  asesmen: {
+    judul: 'Asesmen Diagnostik',
+    pengantar: 'Yuk, cari tahu apa yang sudah kamu ketahui! Ada 5 soal singkat. Tidak ada nilai, jadi jawab dengan santai ya.',
+    pilihanBelumTahu: 'Aku belum tahu',
+    // Satu soal untuk setiap tujuan; bagianMateri = bagian materi yang disarankan
+    soal: [
+      {
+        tujuan: 1,
+        bagianMateri: 2,
+        topik: 'Organ pencernaan',
+        pertanyaan: 'Manakah yang termasuk organ pencernaan?',
+        pilihan: ['Jantung', 'Lambung', 'Paru-paru', 'Ginjal'],
+        jawabanBenar: 'Lambung'
+      },
+      {
+        tujuan: 2,
+        bagianMateri: 3,
+        topik: 'Fungsi organ',
+        pertanyaan: 'Apa tugas lambung di dalam tubuh kita?',
+        pilihan: ['Memompa darah', 'Menghirup udara', 'Mengaduk dan mencerna makanan', 'Menggerakkan tangan dan kaki'],
+        jawabanBenar: 'Mengaduk dan mencerna makanan'
+      },
+      {
+        tujuan: 3,
+        bagianMateri: 5,
+        topik: 'Jalur makanan',
+        pertanyaan: 'Setelah dari lambung, makanan berlanjut ke mana?',
+        pilihan: ['Usus halus', 'Mulut', 'Kerongkongan', 'Anus'],
+        jawabanBenar: 'Usus halus'
+      },
+      {
+        tujuan: 4,
+        bagianMateri: 4,
+        topik: 'Mekanik dan kimiawi',
+        pertanyaan: 'Manakah contoh pencernaan mekanik?',
+        pilihan: ['Air liur mengubah zat tepung', 'Cairan lambung mencerna makanan', 'Enzim memecah makanan', 'Gigi mengunyah makanan'],
+        jawabanBenar: 'Gigi mengunyah makanan'
+      },
+      {
+        tujuan: 5,
+        bagianMateri: 6,
+        topik: 'Menjaga pencernaan',
+        pertanyaan: 'Apa yang sebaiknya kamu lakukan sebelum makan?',
+        pilihan: ['Bermain tanah', 'Mencuci tangan pakai sabun', 'Minum banyak minuman manis', 'Menahan buang air besar'],
+        jawabanBenar: 'Mencuci tangan pakai sabun'
       }
     ]
   },
@@ -189,12 +242,12 @@ const APP_DATA = {
         nomor: 5,
         judul: 'Perjalanan Sepotong Nasi',
         langkahNasi: [
-          { organ: 'Mulut', x: 140, y: 74, pesan: 'Di mulut: aku dikunyah gigi dan dicampur air liur!' },
-          { organ: 'Kerongkongan', x: 140, y: 142, pesan: 'Di kerongkongan: aku didorong otot ke bawah!' },
-          { organ: 'Lambung', x: 156, y: 205, pesan: 'Di lambung: aku diaduk dengan cairan lambung!' },
-          { organ: 'Usus Halus', x: 140, y: 274, pesan: 'Di usus halus: sari makananku diserap darah!' },
-          { organ: 'Usus Besar', x: 174, y: 318, pesan: 'Di usus besar: airku diserap sehingga sisanya memadat!' },
-          { organ: 'Anus', x: 140, y: 368, pesan: 'Di rektum dan anus: sisa makanan siap dikeluarkan!' }
+          { organ: 'Mulut', x: 322, y: 208, pesan: 'Di mulut: aku dikunyah gigi dan dicampur air liur!' },
+          { organ: 'Kerongkongan', x: 271, y: 310, pesan: 'Di kerongkongan: aku didorong otot ke bawah!' },
+          { organ: 'Lambung', x: 308, y: 402, pesan: 'Di lambung: aku diaduk dengan cairan lambung!' },
+          { organ: 'Usus Halus', x: 270, y: 530, pesan: 'Di usus halus: sari makananku diserap darah!' },
+          { organ: 'Usus Besar', x: 203, y: 520, pesan: 'Di usus besar: airku diserap sehingga sisanya memadat!' },
+          { organ: 'Anus', x: 268, y: 632, pesan: 'Di rektum dan anus: sisa makanan siap dikeluarkan!' }
         ],
         faktaSeru: 'Nasi yang kamu makan berubah menjadi sumber energi untuk berlari dan berpikir!',
         ucapanLambi: 'Tekan Putar untuk melihat petualangan sepotong nasi!'
@@ -203,12 +256,12 @@ const APP_DATA = {
         nomor: 6,
         judul: 'Menjaga Pencernaan Tetap Sehat',
         kebiasaan: [
-          { judul: 'Makan sayur dan buah', deskripsi: 'Serat membantu usus bekerja lancar.', warna: 'tosca' },
-          { judul: 'Minum air putih yang cukup', deskripsi: 'Air membantu melancarkan pencernaan setiap hari.', warna: 'coral' },
-          { judul: 'Kunyah makanan sampai halus', deskripsi: 'Makanlah dengan tenang dan tidak terburu-buru.', warna: 'kuning' },
-          { judul: 'Cuci tangan pakai sabun', deskripsi: 'Selalu cuci tangan sebelum makan agar kuman tidak masuk.', warna: 'ungu' },
-          { judul: 'Makan teratur dan sarapan', deskripsi: 'Sarapan setiap pagi, kurangi jajanan terlalu pedas, asam, berminyak, atau manis.', warna: 'pink' },
-          { judul: 'Jangan menahan buang air besar', deskripsi: 'Rajin bergerak atau berolahraga, dan tidur yang cukup.', warna: 'tosca' }
+          { judul: 'Makan sayur dan buah', ikon: 'brokoli', deskripsi: 'Serat membantu usus bekerja lancar.', warna: 'tosca' },
+          { judul: 'Minum air putih yang cukup', ikon: 'air', deskripsi: 'Air membantu melancarkan pencernaan setiap hari.', warna: 'coral' },
+          { judul: 'Kunyah makanan sampai halus', ikon: 'apel', deskripsi: 'Makanlah dengan tenang dan tidak terburu-buru.', warna: 'kuning' },
+          { judul: 'Cuci tangan pakai sabun', ikon: 'sabun', deskripsi: 'Selalu cuci tangan sebelum makan agar kuman tidak masuk.', warna: 'ungu' },
+          { judul: 'Makan teratur dan sarapan', ikon: 'nasi', deskripsi: 'Sarapan setiap pagi, kurangi jajanan terlalu pedas, asam, berminyak, atau manis.', warna: 'pink' },
+          { judul: 'Jangan menahan buang air besar', ikon: 'toilet', deskripsi: 'Rajin bergerak atau berolahraga, dan tidur yang cukup.', warna: 'tosca' }
         ],
         jajananSehat: [
           { nama: 'Buah segar', keterangan: 'Apel, pisang, atau pepaya kaya serat.' },
@@ -221,7 +274,7 @@ const APP_DATA = {
       },
       {
         nomor: 7,
-        judul: 'Rangkuman dan Video',
+        judul: 'Rangkuman Materi',
         rangkuman: [
           'Pencernaan mengubah makanan menjadi sari makanan.',
           'Urutan jalur makanan: mulut, kerongkongan, lambung, usus halus, usus besar, rektum, anus.',
@@ -243,23 +296,27 @@ const APP_DATA = {
       { tujuan: 4, nama: 'Ahli Mekanik dan Kimiawi', warna: 'kuning' },
       { tujuan: 5, nama: 'Pahlawan Perut Sehat', warna: 'pink' }
     ],
+    soalPerMain: 5,
     daftarGame: [
       {
         id: 'kuis-pintar',
+        ornamen: 'pensil',
         judul: 'Kuis Pintar',
-        deskripsi: 'Jawab 10 soal pilihan ganda seputar sistem pencernaan.',
+        deskripsi: 'Jawab 5 soal pilihan ganda seputar sistem pencernaan.',
         warna: 'coral',
         aktif: true
       },
       {
         id: 'benar-salah',
+        ornamen: 'brokoli',
         judul: 'Benar atau Salah',
-        deskripsi: 'Tentukan 8 pernyataan pencernaan ini benar atau salah.',
+        deskripsi: 'Tentukan 5 pernyataan pencernaan ini benar atau salah.',
         warna: 'tosca',
         aktif: true
       },
       {
         id: 'cocokkan-organ',
+        ornamen: 'buku',
         judul: 'Cocokkan Organ',
         deskripsi: 'Pasangkan setiap organ pencernaan dengan fungsinya.',
         warna: 'ungu',
@@ -267,6 +324,7 @@ const APP_DATA = {
       },
       {
         id: 'susun-jalur',
+        ornamen: 'nasi',
         judul: 'Susun Jalur Makanan',
         deskripsi: 'Urutkan perjalanan makanan dari awal sampai akhir.',
         warna: 'kuning',
@@ -274,6 +332,7 @@ const APP_DATA = {
       },
       {
         id: 'siapa-aku',
+        ornamen: 'kaca',
         judul: 'Siapa Aku?',
         deskripsi: 'Tebak nama organ pencernaan dari petunjuk singkat.',
         warna: 'pink',
@@ -281,6 +340,7 @@ const APP_DATA = {
       },
       {
         id: 'misi-sehat',
+        ornamen: 'apel',
         judul: 'Misi Makan Sehat',
         deskripsi: 'Pilih makanan dan kebiasaan yang menjaga perut tetap sehat.',
         warna: 'tosca',
@@ -518,12 +578,12 @@ const APP_DATA = {
     },
     petunjuk: [
       'Buka halaman Beranda lalu tekan tombol Mulai Belajar untuk melihat 5 tujuan pembelajaran.',
-      'Pelajari seluruh 7 bagian di Materi Pembelajaran secara berurutan atau pilih nomor stepper di atas.',
+      'Kerjakan 5 soal Asesmen Diagnostik di Materi nomor 0, lalu pelajari 7 bagian Materi Pembelajaran secara berurutan atau pilih nomor stepper di atas.',
       'Ajak siswa mencoba peta organ interaktif, kartu balik, mini game, dan animasi perjalanan nasi.',
       'Masuk ke Uji Pemahaman untuk memainkan 6 game seru dan mengumpulkan bintang serta lencana.',
       'Setelah semua game selesai, buka Hasil Akhir untuk mencetak Sertifikat Detektif Pencernaan, atau tekan Hapus Progres di bagian bawah untuk mengulang.'
     ],
-    terimaKasih: 'Terima kasih kepada dosen pengampu, guru kelas 5 SD, dan seluruh pihak yang mendukung pembuatan media pembelajaran ini. Semua ilustrasi dan ikon pada media ini dibuat sendiri menggunakan SVG.',
+    terimaKasih: 'Terima kasih kepada dosen pengampu, guru kelas 5 SD, dan seluruh pihak yang mendukung pembuatan media pembelajaran ini. Maskot dan ikon dibuat dengan SVG, sedangkan tokoh anak dan ornamen dibuat dari model 3D.',
     ucapanLambi: 'Senang sekali bisa menemanimu belajar sampai sini!'
   }
 };

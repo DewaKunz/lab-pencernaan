@@ -56,6 +56,11 @@ const PermainanUji = (function () {
     return salinan;
   }
 
+  /* Ambil sejumlah soal acak dari bank soal */
+  function ambilSoal(bank) {
+    return acakArray(bank).slice(0, APP_DATA.uji.soalPerMain);
+  }
+
   function buatDeretBintangSvg(jumlah, ukuran) {
     const size = ukuran || 24;
     let html = '';
@@ -68,67 +73,6 @@ const PermainanUji = (function () {
         '</svg>';
     }
     return html;
-  }
-
-  function buatIkonGame(id, terkunci) {
-    if (terkunci) {
-      return (
-        '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">' +
-          '<rect x="8" y="16" width="20" height="15" rx="4" fill="#E6DCC2" stroke="#2D3047" stroke-width="2.5"/>' +
-          '<path d="M12 16v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#2D3047" stroke-width="2.5" stroke-linecap="round"/>' +
-        '</svg>'
-      );
-    }
-    if (id === 'kuis-pintar') {
-      return (
-        '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">' +
-          '<circle cx="18" cy="18" r="15" fill="#FFE2DA" stroke="#D95738" stroke-width="2.5"/>' +
-          '<path d="M14 14a4 4 0 1 1 6 3.5c-1.5.9-2 1.7-2 3.5" fill="none" stroke="#2D3047" stroke-width="2.8" stroke-linecap="round"/>' +
-          '<circle cx="18" cy="26" r="1.8" fill="#2D3047"/>' +
-        '</svg>'
-      );
-    }
-    if (id === 'benar-salah') {
-      return (
-        '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">' +
-          '<circle cx="18" cy="18" r="15" fill="#D7F5F2" stroke="#1F9A8E" stroke-width="2.5"/>' +
-          '<path d="M11 18l5 5 9-10" fill="none" stroke="#2BB673" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '</svg>'
-      );
-    }
-    if (id === 'cocokkan-organ') {
-      return (
-        '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">' +
-          '<circle cx="18" cy="18" r="15" fill="#E7E4FD" stroke="#5E4EE0" stroke-width="2.5"/>' +
-          '<circle cx="12" cy="14" r="3" fill="#5E4EE0"/><circle cx="24" cy="22" r="3" fill="#FF7A59"/>' +
-          '<path d="M14.5 15.5l7 5" stroke="#2D3047" stroke-width="2.5" stroke-linecap="round"/>' +
-        '</svg>'
-      );
-    }
-    if (id === 'susun-jalur') {
-      return (
-        '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">' +
-          '<circle cx="18" cy="18" r="15" fill="#FFF2C6" stroke="#D49E15" stroke-width="2.5"/>' +
-          '<path d="M10 13h16M10 18h16M10 23h16" stroke="#2D3047" stroke-width="2.6" stroke-linecap="round"/>' +
-        '</svg>'
-      );
-    }
-    if (id === 'siapa-aku') {
-      return (
-        '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">' +
-          '<circle cx="18" cy="18" r="15" fill="#FFE2EA" stroke="#DE6888" stroke-width="2.5"/>' +
-          '<circle cx="16" cy="16" r="6" fill="#FFFFFF" stroke="#2D3047" stroke-width="2.4"/>' +
-          '<path d="M21 21l5 5" stroke="#2D3047" stroke-width="2.8" stroke-linecap="round"/>' +
-        '</svg>'
-      );
-    }
-    return (
-      '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">' +
-        '<circle cx="18" cy="18" r="15" fill="#D7F5F2" stroke="#1F9A8E" stroke-width="2.5"/>' +
-        '<circle cx="18" cy="19" r="7" fill="#EF476F" stroke="#2D3047" stroke-width="2"/>' +
-        '<path d="M18 12c2-3 5-3 6 0" fill="none" stroke="#2BB673" stroke-width="2.5" stroke-linecap="round"/>' +
-      '</svg>'
-    );
   }
 
   function buatSvgOrganKecil(idOrgan) {
@@ -172,9 +116,12 @@ const PermainanUji = (function () {
       geser = false;
       startX = e.clientX;
       startY = e.clientY;
+      window.addEventListener('pointermove', gerakPointer);
+      window.addEventListener('pointerup', selesaiPointer);
+      window.addEventListener('pointercancel', selesaiPointer);
     });
 
-    window.addEventListener('pointermove', function (e) {
+    function gerakPointer(e) {
       if (!aktif) return;
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
@@ -182,18 +129,20 @@ const PermainanUji = (function () {
         geser = true;
         bayangan = el.cloneNode(true);
         bayangan.className = el.className + ' drag-bayangan';
-        bayangan.style.width = el.offsetWidth + 'px';
+        bayangan.style.width = el.getBoundingClientRect().width + 'px';
         document.body.appendChild(bayangan);
       }
       if (geser && bayangan) {
         bayangan.style.left = (e.clientX - bayangan.offsetWidth / 2) + 'px';
         bayangan.style.top = (e.clientY - bayangan.offsetHeight / 2) + 'px';
       }
-    });
+    }
 
     function selesaiPointer(e) {
-      if (!aktif) return;
       aktif = false;
+      window.removeEventListener('pointermove', gerakPointer);
+      window.removeEventListener('pointerup', selesaiPointer);
+      window.removeEventListener('pointercancel', selesaiPointer);
       if (bayangan) {
         bayangan.remove();
         bayangan = null;
@@ -207,9 +156,6 @@ const PermainanUji = (function () {
       }
       geser = false;
     }
-
-    window.addEventListener('pointerup', selesaiPointer);
-    window.addEventListener('pointercancel', selesaiPointer);
   }
 
   function buatLayarHasil(opsi) {
@@ -234,6 +180,7 @@ const PermainanUji = (function () {
 
     return (
       '<div class="kartu game-hasil">' +
+        '<img src="assets/img/anak-' + (bintang >= 2 ? 'sinta-bersorak' : 'aisyah-melambai') + '.webp" alt="" class="tokoh game-hasil-tokoh" width="150" height="190">' +
         '<h2 style="margin-bottom:8px">Hasil ' + opsi.judul + '</h2>' +
         '<div class="hasil-bintang-bar" aria-label="Bintang diperoleh: ' + bintang + ' dari 3">' +
           buatDeretBintangSvg(bintang, 46) +
@@ -258,7 +205,7 @@ const PermainanUji = (function () {
     timerId: null,
 
     mulai: function (wadah, selesaiCb) {
-      const soalAcak = acakArray(APP_DATA.uji.kuisPintar);
+      const soalAcak = ambilSoal(APP_DATA.uji.kuisPintar);
       let indeks = 0;
       let benar = 0;
       let nyawa = 3;
@@ -342,7 +289,7 @@ const PermainanUji = (function () {
 
             if (tepat) {
               benar += 1;
-              self.skorSaatIni += 10;
+              self.skorSaatIni += 20;
               if (typeof SFX !== 'undefined') SFX.play('benar');
             } else {
               btn.classList.add('pilihan-salah');
@@ -374,9 +321,9 @@ const PermainanUji = (function () {
 
       function tampilkanHasil() {
         let bintang = 0;
-        if (benar >= 9) bintang = 3;
-        else if (benar >= 7) bintang = 2;
-        else if (benar >= 5) bintang = 1;
+        if (benar === 5) bintang = 3;
+        else if (benar === 4) bintang = 2;
+        else if (benar === 3) bintang = 1;
 
         simpanSkor('kuis-pintar', self.skorSaatIni, bintang);
         if (bintang >= 2 && typeof window.markGoalDone === 'function') {
@@ -420,7 +367,7 @@ const PermainanUji = (function () {
     timerId: null,
 
     mulai: function (wadah, selesaiCb) {
-      const daftarAcak = acakArray(APP_DATA.uji.benarSalah);
+      const daftarAcak = ambilSoal(APP_DATA.uji.benarSalah);
       let indeks = 0;
       let benar = 0;
       let tanpaTimer = false;
@@ -513,7 +460,7 @@ const PermainanUji = (function () {
           const tepat = !karenaWaktuHabis && pilihanUser === item.jawaban;
           if (tepat) {
             benar += 1;
-            self.skorSaatIni += 12.5;
+            self.skorSaatIni += 20;
             if (typeof SFX !== 'undefined') SFX.play('benar');
           } else {
             if (typeof SFX !== 'undefined') SFX.play('salah');
@@ -574,9 +521,9 @@ const PermainanUji = (function () {
       function tampilkanHasil() {
         hentikanTimer();
         let bintang = 0;
-        if (benar === 8) bintang = 3;
-        else if (benar >= 6) bintang = 2;
-        else if (benar >= 4) bintang = 1;
+        if (benar === 5) bintang = 3;
+        else if (benar === 4) bintang = 2;
+        else if (benar === 3) bintang = 1;
 
         simpanSkor('benar-salah', self.skorSaatIni, bintang);
         if (bintang >= 2 && typeof window.markGoalDone === 'function') {
@@ -718,6 +665,7 @@ const PermainanUji = (function () {
       });
 
       function tampilkanHasil() {
+        if (gameAktif !== self) return;
         let bintang = 0;
         let skor = 25;
         if (salahCount <= 1) { bintang = 3; skor = 100; }
@@ -725,6 +673,9 @@ const PermainanUji = (function () {
         else if (salahCount <= 5) { bintang = 1; skor = 50; }
         self.skorSaatIni = skor;
         simpanSkor('cocokkan-organ', skor, bintang);
+        if (bintang >= 2 && typeof window.markGoalDone === 'function') {
+          window.markGoalDone(2);
+        }
 
         wadah.innerHTML = buatLayarHasil({
           judul: 'Cocokkan Organ',
@@ -762,13 +713,14 @@ const PermainanUji = (function () {
         let kartuTerpilih = null;
         let percobaan = 0;
         let sisaLambi = 2;
+        let levelSelesai = false;
 
         function renderLevel() {
           const slotHtml = isiSlot.map(function (item, idx) {
             return (
               '<button type="button" class="susun-slot" data-slot-idx="' + idx + '">' +
                 '<span class="susun-nomor">' + (idx + 1) + '</span>' +
-                '<span class="susun-slot-teks">' + (item ? item.teks : 'Klik atau seret kartu ke sini') + '</span>' +
+                '<span class="susun-slot-teks">' + (item ? item.teks : 'Taruh di sini') + '</span>' +
               '</button>'
             );
           }).join('');
@@ -797,7 +749,7 @@ const PermainanUji = (function () {
               '<h2 style="margin-bottom:6px">' + (nomorLevel === 1 ? 'Susun Urutan 7 Organ Pencernaan' : 'Susun 6 Kejadian Pencernaan') + '</h2>' +
               '<p style="color:var(--teks-lunak);margin-bottom:16px">Seret kartu ke kotak bernomor, atau klik kartu lalu klik kotaknya. Klik kotak terisi untuk mengembalikan kartu.</p>' +
               '<div class="susun-bank">' + (bankHtml || '<span style="color:var(--teks-lunak)">Semua kartu sudah ditempatkan. Tekan Periksa Jawaban!</span>') + '</div>' +
-              '<div class="susun-slot-grid">' + slotHtml + '</div>' +
+              '<div class="susun-slot-grid susun-level-' + nomorLevel + '">' + slotHtml + '</div>' +
               '<div class="susun-aksi">' +
                 '<button type="button" id="btn-periksa-susun" class="btn btn-coral">Periksa Jawaban</button>' +
               '</div>' +
@@ -835,6 +787,7 @@ const PermainanUji = (function () {
 
           wadah.querySelectorAll('.susun-slot').forEach(function (slotBtn) {
             slotBtn.addEventListener('click', function () {
+              if (levelSelesai) return;
               const idx = Number(slotBtn.getAttribute('data-slot-idx'));
               if (kartuTerpilih) {
                 tempatkanKartu(kartuTerpilih, idx);
@@ -868,6 +821,10 @@ const PermainanUji = (function () {
           const btnPeriksa = document.getElementById('btn-periksa-susun');
           if (btnPeriksa) {
             btnPeriksa.addEventListener('click', function () {
+              if (levelSelesai) {
+                if (nomorLevel === 1) mulaiLevel(2);
+                return;
+              }
               if (isiSlot.some(function (s) { return s === null; })) {
                 if (infoEl) infoEl.textContent = 'Isi semua kotak bernomor dulu sebelum memeriksa ya!';
                 return;
@@ -886,6 +843,7 @@ const PermainanUji = (function () {
               });
 
               if (benarSemua) {
+                levelSelesai = true;
                 if (typeof SFX !== 'undefined') SFX.play('benar');
                 let bintangLevel = 1;
                 if (percobaan === 1) bintangLevel = 3;
@@ -896,7 +854,6 @@ const PermainanUji = (function () {
                   self.skorSaatIni += bintangLevel * 15;
                   if (infoEl) infoEl.textContent = 'Hebat! Level 1 benar semua!';
                   btnPeriksa.textContent = 'Lanjut ke Level 2';
-                  btnPeriksa.onclick = function () { mulaiLevel(2); };
                 } else {
                   const bintangAkhir = Math.max(1, Math.round((totalBintang + bintangLevel) / 2));
                   self.skorSaatIni += bintangLevel * 20;
@@ -905,6 +862,7 @@ const PermainanUji = (function () {
                     window.markGoalDone(3);
                   }
                   window.setTimeout(function () {
+                    if (gameAktif !== self) return;
                     wadah.innerHTML = buatLayarHasil({
                       judul: 'Susun Jalur Makanan',
                       skor: self.skorSaatIni,
@@ -941,7 +899,7 @@ const PermainanUji = (function () {
     skorSaatIni: 0,
 
     mulai: function (wadah, selesaiCb) {
-      const soalAcak = acakArray(APP_DATA.uji.siapaAku);
+      const soalAcak = ambilSoal(APP_DATA.uji.siapaAku);
       const semuaOrgan = APP_DATA.uji.siapaAku.map(function (s) {
         return { nama: s.jawaban, idOrgan: s.idOrgan };
       });
@@ -1068,6 +1026,9 @@ const PermainanUji = (function () {
         else if (self.skorSaatIni >= 4) bintang = 1;
 
         simpanSkor('siapa-aku', self.skorSaatIni, bintang);
+        if (bintang >= 2 && typeof window.markGoalDone === 'function') {
+          window.markGoalDone(1);
+        }
         wadah.innerHTML = buatLayarHasil({
           judul: 'Siapa Aku?',
           skor: self.skorSaatIni,
@@ -1089,12 +1050,17 @@ const PermainanUji = (function () {
     skor: function () { return this.skorSaatIni; }
   };
 
-  /* Modul Game 6: Misi Makan Sehat (10 Item) */
+  /* Modul Game 6: Misi Makan Sehat (5 Item) */
   const misiSehat = {
     skorSaatIni: 0,
 
     mulai: function (wadah, selesaiCb) {
-      const daftarAcak = acakArray(APP_DATA.uji.misiSehat);
+      // 3 pilihan sehat dan 2 kurang sehat agar kedua wadah selalu terpakai
+      const pilihJenis = function (jenis, jumlah) {
+        return acakArray(APP_DATA.uji.misiSehat.filter(function (m) { return m.jenis === jenis; })).slice(0, jumlah);
+      };
+      const jumlahKurang = Math.floor(APP_DATA.uji.soalPerMain / 2);
+      const daftarAcak = acakArray(pilihJenis('sehat', APP_DATA.uji.soalPerMain - jumlahKurang).concat(pilihJenis('kurang', jumlahKurang)));
       let indeks = 0;
       let benarCount = 0;
       this.skorSaatIni = 0;
@@ -1152,7 +1118,7 @@ const PermainanUji = (function () {
 
           if (tepat) {
             benarCount += 1;
-            self.skorSaatIni += 10;
+            self.skorSaatIni += 20;
             if (typeof SFX !== 'undefined') SFX.play('benar');
           } else {
             if (typeof SFX !== 'undefined') SFX.play('salah');
@@ -1193,9 +1159,9 @@ const PermainanUji = (function () {
 
       function tampilkanHasil() {
         let bintang = 0;
-        if (benarCount >= 9) bintang = 3;
-        else if (benarCount >= 7) bintang = 2;
-        else if (benarCount >= 5) bintang = 1;
+        if (benarCount === 5) bintang = 3;
+        else if (benarCount === 4) bintang = 2;
+        else if (benarCount === 3) bintang = 1;
 
         simpanSkor('misi-sehat', self.skorSaatIni, bintang);
         if (bintang >= 2 && typeof window.markGoalDone === 'function') {
@@ -1294,10 +1260,14 @@ const PermainanUji = (function () {
     }
 
     wadah.innerHTML =
-      '<div class="kartu layar-akhir" style="max-width:1160px;padding:20px 24px">' +
-        '<div style="display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center;text-align:left">' +
-          '<div style="text-align:center">' +
-            '<img src="assets/img/lambi.svg" alt="Maskot Lambi menari" class="lambi-ikon lambi-menari" width="76" height="76" style="margin:0 auto 8px">' +
+      '<div class="kartu layar-akhir">' +
+        '<div class="akhir-grid">' +
+          '<div class="akhir-kiri">' +
+            '<div class="akhir-tokoh">' +
+              '<img src="assets/img/anak-budi-bersorak.webp" alt="" class="tokoh" width="92" height="117">' +
+              '<img src="assets/img/lambi.svg" alt="Maskot Lambi menari" class="lambi-ikon lambi-menari" width="76" height="76">' +
+              '<img src="assets/img/anak-sinta-bersorak.webp" alt="" class="tokoh" width="92" height="117">' +
+            '</div>' +
             '<h1 style="margin-bottom:6px;font-size:1.85rem">Selamat, Detektif Pencernaan!</h1>' +
             '<p class="akhir-pesan" style="font-size:1.05rem;margin-bottom:8px">' + pesanSemangat + '</p>' +
             '<div class="akhir-ringkas" style="margin:6px 0 12px">' +
@@ -1329,6 +1299,8 @@ const PermainanUji = (function () {
 
     const inputNama = document.getElementById('sertifikat-nama');
     const tampilNama = document.getElementById('sertifikat-nama-tampil');
+    inputNama.value = Akun.siswa().nama;
+    tampilNama.textContent = inputNama.value;
     if (inputNama && tampilNama) {
       inputNama.addEventListener('input', function () {
         const isi = inputNama.value.trim();
@@ -1360,10 +1332,6 @@ const PermainanUji = (function () {
       });
     }
 
-    const btnHub = document.getElementById('btn-akhir-hub');
-    if (btnHub) {
-      btnHub.addEventListener('click', renderHub);
-    }
   }
 
   function renderHub() {
@@ -1387,24 +1355,24 @@ const PermainanUji = (function () {
       const terkunci = !g.aktif;
       return (
         '<article class="kartu-game kartu-game-' + g.warna + (terkunci ? ' terkunci' : '') + '">' +
-          '<div class="game-kartu-atas">' +
-            buatIkonGame(g.id, terkunci) +
-            '<div class="game-bintang-mini" aria-label="Bintang terbaik: ' + dataSkor.bintang + ' dari 3">' +
-              buatDeretBintangSvg(dataSkor.bintang, 22) +
-            '</div>' +
-          '</div>' +
-          '<h2 style="margin:0;font-size:1.3rem">' + g.judul + '</h2>' +
-          '<p style="margin:0;color:var(--teks-lunak);font-size:1rem">' + g.deskripsi + '</p>' +
+          '<img class="game-ornamen" src="assets/img/ornamen-' + g.ornamen + '.webp" alt="" width="72" height="72">' +
+          '<h2>' + g.judul + '</h2>' +
+          '<p>' + g.deskripsi + '</p>' +
+          '<div class="game-kartu-bawah">' +
           (terkunci
             ? '<span class="badge-segera">Segera hadir</span>'
             : '<button type="button" class="btn btn-coral btn-kecil btn-mulai-game" data-game-id="' + g.id + '">Main Sekarang</button>'
           ) +
+            '<div class="game-bintang-mini" role="img" aria-label="Bintang terbaik: ' + dataSkor.bintang + ' dari 3">' +
+              buatDeretBintangSvg(dataSkor.bintang, 24) +
+            '</div>' +
+          '</div>' +
         '</article>'
       );
     }).join('');
 
     wadah.innerHTML =
-      '<div class="uji-kepala" style="align-items:center">' +
+      '<div class="uji-kepala">' +
         '<div style="display:flex;align-items:center;gap:14px">' +
           '<h1 id="judul-uji" style="margin:0;font-size:1.75rem">Uji Pemahaman: Main dan Buktikan!</h1>' +
         '</div>' +
@@ -1419,7 +1387,7 @@ const PermainanUji = (function () {
         '</div>' +
       '</div>' +
       '<section class="panel-perjalanan" aria-labelledby="judul-perjalananmu">' +
-        '<div class="perjalanan-atas" style="margin-bottom:8px">' +
+        '<div class="perjalanan-atas">' +
           '<h2 id="judul-perjalananmu" style="margin:0;font-size:1.15rem">Perjalananmu &amp; Lencana</h2>' +
           '<span class="perjalanan-info" style="font-size:0.95rem">' + jumlahDimainkan + ' dari 6 game dimainkan (' + persenGame + '%)</span>' +
         '</div>' +
@@ -1466,6 +1434,7 @@ const PermainanUji = (function () {
     renderHub: renderHub,
     hentikan: hentikanGameAktif,
     hitungDimainkan: hitungDimainkan,
-    resetSkor: resetSkor
+    resetSkor: resetSkor,
+    semuaSkor: muatSemuaSkor
   };
 })();

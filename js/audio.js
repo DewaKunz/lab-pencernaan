@@ -191,6 +191,8 @@ const SFX = (function () {
   });
 
   muatPengaturan();
+  // Browser baru mengizinkan suara setelah pengguna menyentuh halaman
+  document.addEventListener('pointerdown', mulaiLoopMusik, { once: true });
 
   return {
     play: play,
