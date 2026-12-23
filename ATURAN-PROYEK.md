@@ -26,9 +26,10 @@ Aturan ini berlaku di atas semua prompt lain. Jika sebuah prompt bertentangan de
 
 ## 3. ATURAN TEKNIS
 
-- Hanya **HTML, CSS, dan JavaScript biasa (vanilla)**. Tanpa framework, tanpa npm, tanpa bundler, tanpa backend, tanpa database.
-- Seluruh situs dalam **satu `index.html`** dengan perpindahan halaman memakai hash: `#beranda`, `#tujuan`, `#asesmen`, `#materi`, `#uji`, `#profil`. Hash yang tidak dikenal kembali ke `#beranda`.
+- Hanya **HTML, CSS, dan JavaScript biasa (vanilla)**. Tanpa framework, tanpa npm, tanpa bundler. **Pengecualian backend:** folder `api/` (fungsi Vercel tanpa library) dan satu database Redis, khusus untuk menyimpan hasil siswa dan ruang guru.
+- Seluruh situs dalam **satu `index.html`** dengan perpindahan halaman memakai hash: `#masuk`, `#guru`, `#beranda`, `#tujuan`, `#materi`, `#uji`, `#profil`. Hash yang tidak dikenal kembali ke `#beranda`. Siswa yang belum mengisi nama dan kelas diarahkan ke `#masuk`. Asesmen Diagnostik adalah nomor 0 di dalam `#materi`.
 - Situs harus berjalan ketika **`index.html` dibuka langsung** (file://) dan ketika dihosting. Karena itu:
+  - Pengiriman hasil dan ruang guru hanya jalan di alamat web; bagian belajar tetap jalan tanpa internet.
   - **Dilarang memakai `fetch()` untuk file lokal** dan dilarang memakai ES module `import` yang butuh server.
   - Semua data (materi, soal, teks tujuan, data profil) disimpan di `js/data.js` sebagai objek JavaScript.
 - Semua path **relatif** (`css/style.css`, bukan `/css/style.css`). Nama file huruf kecil, tanpa spasi.
@@ -36,17 +37,18 @@ Aturan ini berlaku di atas semua prompt lain. Jika sebuah prompt bertentangan de
   ```
   index.html
   css/style.css
-  js/data.js   js/app.js   js/audio.js   js/effects.js   js/games.js
+  js/data.js   js/app.js   js/audio.js   js/effects.js   js/akun.js   js/games.js
+  api/_penyimpanan.js   api/hasil.js   api/guru.js
   assets/img/
   README.md
   ```
 - Library eksternal **tidak boleh dipakai**, kecuali Google Fonts (Baloo 2 untuk judul, Nunito untuk isi, dengan font cadangan sistem) dan embed video YouTube.
-- Semua gambar dibuat sebagai **SVG buatan sendiri** (inline atau di `assets/img/`). Dilarang mengambil gambar, ikon, suara, atau font dari internet kecuali yang disebut di atas. Gambar hasil generator wajib disimpan lokal. **Pengecualian:** tokoh anak SD dan ornamen berupa gambar WebP hasil render model 3D buatan sendiri di `assets/img/`.
+- Semua gambar dibuat sebagai **SVG buatan sendiri** (inline atau di `assets/img/`). Dilarang mengambil gambar, ikon, suara, atau font dari internet kecuali yang disebut di atas. Gambar hasil generator wajib disimpan lokal. **Pengecualian:** tokoh, ornamen, latar, dan logo berupa gambar WebP hasil render model 3D buatan sendiri di `assets/img/`.
 - Suara dan musik dibuat dengan **Web Audio API** (tanpa file mp3). Musik hanya mulai setelah pengguna menekan tombol (aturan autoplay browser), volume rendah, dan bisa dimatikan.
 - `localStorage` selalu dibungkus **try/catch** dan harus ada cadangan jika tidak tersedia.
 - Dilarang memakai `alert()`, `confirm()`, dan `prompt()` bawaan browser. Buat dialog sendiri yang bertema ceria.
 - Kode harus rapi: komentar singkat berbahasa Indonesia, nama fungsi jelas, tidak ada kode mati, tidak ada `console.log` sisa debug, tidak ada variabel global berantakan.
-- Tidak boleh ada data pribadi, kunci rahasia, atau tracking/analitik.
+- Tidak boleh ada kunci rahasia atau tracking/analitik. Data siswa yang disimpan hanya nama, kelas, dan hasil belajar. Kata sandi guru hanya ada di pengaturan Vercel, tidak pernah di kode.
 
 ## 4. DESAIN (konsisten di semua halaman)
 

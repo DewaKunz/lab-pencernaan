@@ -12,9 +12,11 @@ const APP_DATA = {
       judulTab: 'Tujuan Pembelajaran | Petualangan Sistem Pencernaan',
       progresDefault: 40
     },
-    asesmen: {
-      judulTab: 'Asesmen Diagnostik | Petualangan Sistem Pencernaan',
-      progresDefault: 50
+    masuk: {
+      judulTab: 'Masuk | Petualangan Sistem Pencernaan'
+    },
+    guru: {
+      judulTab: 'Ruang Guru | Petualangan Sistem Pencernaan'
     },
     materi: {
       judulTab: 'Materi Pembelajaran | Petualangan Sistem Pencernaan',
@@ -577,7 +579,7 @@ const APP_DATA = {
     },
     petunjuk: [
       'Buka halaman Beranda lalu tekan tombol Mulai Belajar untuk melihat 5 tujuan pembelajaran.',
-      'Kerjakan 5 soal Asesmen Diagnostik, lalu pelajari 7 bagian Materi Pembelajaran secara berurutan atau pilih nomor stepper di atas.',
+      'Kerjakan 5 soal Asesmen Diagnostik di Materi nomor 0, lalu pelajari 7 bagian Materi Pembelajaran secara berurutan atau pilih nomor stepper di atas.',
       'Ajak siswa mencoba peta organ interaktif, kartu balik, mini game, dan animasi perjalanan nasi.',
       'Masuk ke Uji Pemahaman untuk memainkan 6 game seru dan mengumpulkan bintang serta lencana.',
       'Setelah semua game selesai, buka Hasil Akhir untuk mencetak Sertifikat Detektif Pencernaan, atau tekan Hapus Progres di bagian bawah untuk mengulang.'

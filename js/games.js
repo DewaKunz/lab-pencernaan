@@ -1299,6 +1299,8 @@ const PermainanUji = (function () {
 
     const inputNama = document.getElementById('sertifikat-nama');
     const tampilNama = document.getElementById('sertifikat-nama-tampil');
+    inputNama.value = Akun.siswa().nama;
+    tampilNama.textContent = inputNama.value;
     if (inputNama && tampilNama) {
       inputNama.addEventListener('input', function () {
         const isi = inputNama.value.trim();
@@ -1432,6 +1434,7 @@ const PermainanUji = (function () {
     renderHub: renderHub,
     hentikan: hentikanGameAktif,
     hitungDimainkan: hitungDimainkan,
-    resetSkor: resetSkor
+    resetSkor: resetSkor,
+    semuaSkor: muatSemuaSkor
   };
 })();
