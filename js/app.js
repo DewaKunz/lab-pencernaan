@@ -53,6 +53,41 @@
 
   window.perbaruiProgresHeader = perbaruiProgres;
 
+  function fitPanggung() {
+    const panggung = document.getElementById('panggung');
+    if (!panggung) return;
+    const skala = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    panggung.style.transform = 'translate(-50%, -50%) scale(' + skala + ')';
+  }
+
+  let aksiKembali = null;
+  let aksiLanjut = null;
+
+  function aturBarBawah(opsi) {
+    const bar = document.getElementById('panggung-bawah');
+    const btnKembali = document.getElementById('btn-alur-kembali');
+    const pill = document.getElementById('panggung-status-pill');
+    const btnLanjut = document.getElementById('btn-alur-lanjut');
+    if (!bar) return;
+
+    bar.style.display = opsi.sembunyi ? 'none' : 'flex';
+    if (pill) pill.textContent = opsi.status || '';
+
+    if (btnKembali) {
+      btnKembali.style.visibility = opsi.onKembali ? 'visible' : 'hidden';
+      btnKembali.innerHTML = opsi.labelKembali || '&#9664; KEMBALI';
+      aksiKembali = opsi.onKembali || null;
+    }
+
+    if (btnLanjut) {
+      btnLanjut.style.visibility = opsi.onLanjut ? 'visible' : 'hidden';
+      btnLanjut.innerHTML = opsi.labelLanjut || 'LANJUT &#9654;';
+      aksiLanjut = opsi.onLanjut || null;
+    }
+  }
+
+  window.aturBarBawah = aturBarBawah;
+
   function tampilkanHalaman(nama) {
     DAFTAR_HALAMAN.forEach(function (item) {
       const seksi = document.getElementById('page-' + item);
@@ -77,8 +112,23 @@
     }
 
     perbaruiProgres(nama);
-    if (nama === 'tujuan') {
+    if (nama === 'beranda') {
+      aturBarBawah({
+        status: 'Beranda',
+        onKembali: null,
+        onLanjut: function () { window.location.hash = '#tujuan'; }
+      });
+    } else if (nama === 'tujuan') {
       renderTujuan();
+      aturBarBawah({
+        status: 'Tujuan Pembelajaran (5 Target)',
+        onKembali: function () { window.location.hash = '#beranda'; },
+        onLanjut: function () {
+          bagianMateriAktif = 1;
+          organAktif = 0;
+          window.location.hash = '#materi';
+        }
+      });
     }
     if (nama === 'materi') {
       renderMateri();
@@ -94,8 +144,13 @@
     }
     if (nama === 'profil') {
       renderProfil();
+      aturBarBawah({
+        status: 'Profil Pengembang',
+        onKembali: function () { window.location.hash = '#uji'; },
+        labelLanjut: 'KE BERANDA &#9654;',
+        onLanjut: function () { window.location.hash = '#beranda'; }
+      });
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   function buatIkonTujuan(jenis) {
@@ -315,6 +370,7 @@
 
   /* Pengelola Halaman Materi Pembelajaran (Tahap 4) */
   let bagianMateriAktif = 1;
+  let organAktif = 0;
   let timerJalur = null;
   let timerNasi = null;
   let bagianDikunjungi = [1];
@@ -357,34 +413,43 @@
     return '<img class="flip-ikon-img" src="' + info.src + '" alt="' + info.alt + '" width="150" height="150" loading="lazy">';
   }
 
+  function buatFaktaMini(teks) {
+    return (
+      '<div class="materi-fakta-mini">' +
+        '<span><strong>Fakta Seru:</strong> ' + teks + '</span>' +
+      '</div>'
+    );
+  }
+
   function renderBagian1(data) {
     const poinHtml = data.mengapa.map(function (p) {
       return '<li>' + p + '</li>';
     }).join('');
     return (
-      '<article class="materi-kartu-utama">' +
-        '<h2 class="materi-subjudul">1. ' + data.judul + '</h2>' +
-        '<div class="bagian1-grid">' +
+      '<article class="materi-slide">' +
+        '<div class="materi-slide-kepala"><h2>1. ' + data.judul + '</h2></div>' +
+        '<div class="bagian1-grid" style="margin:0">' +
           '<div>' +
-            '<p>' + data.teksUtama + '</p>' +
-            '<div class="kotak-analogi"><strong>Analogi Pabrik Makanan:</strong> ' + data.analogi + '</div>' +
+            '<p style="font-size:1.05rem;margin-bottom:10px">' + data.teksUtama + '</p>' +
+            '<div class="kotak-analogi" style="margin-top:8px;padding:12px 16px;font-size:0.98rem"><strong>Analogi Pabrik Makanan:</strong> ' + data.analogi + '</div>' +
           '</div>' +
           '<div style="text-align:center">' +
-            '<svg viewBox="0 0 280 220" width="280" height="220" aria-label="Ilustrasi pabrik pengolah makanan menjadi energi">' +
-              '<rect x="24" y="56" width="232" height="130" rx="22" fill="#FFF2C6" stroke="#2D3047" stroke-width="4"/>' +
-              '<rect x="52" y="24" width="34" height="36" rx="8" fill="#FF7A59" stroke="#2D3047" stroke-width="3.5"/>' +
-              '<rect x="122" y="24" width="34" height="36" rx="8" fill="#2EC4B6" stroke="#2D3047" stroke-width="3.5"/>' +
-              '<circle cx="90" cy="122" r="28" fill="#FF8FAB" stroke="#2D3047" stroke-width="3.5"/>' +
-              '<circle cx="190" cy="122" r="28" fill="#7B6CF6" stroke="#2D3047" stroke-width="3.5"/>' +
-              '<path d="M118 122h44" stroke="#2D3047" stroke-width="5" stroke-linecap="round"/>' +
-              '<circle cx="90" cy="122" r="9" fill="#FFFFFF"/><circle cx="190" cy="122" r="9" fill="#FFFFFF"/>' +
+            '<svg viewBox="0 0 280 200" width="240" height="170" style="margin:0 auto 10px" aria-label="Ilustrasi pabrik pengolah makanan menjadi energi">' +
+              '<rect x="24" y="46" width="232" height="124" rx="22" fill="#FFF2C6" stroke="#2D3047" stroke-width="4"/>' +
+              '<rect x="52" y="16" width="34" height="34" rx="8" fill="#FF7A59" stroke="#2D3047" stroke-width="3.5"/>' +
+              '<rect x="122" y="16" width="34" height="34" rx="8" fill="#2EC4B6" stroke="#2D3047" stroke-width="3.5"/>' +
+              '<circle cx="90" cy="108" r="26" fill="#FF8FAB" stroke="#2D3047" stroke-width="3.5"/>' +
+              '<circle cx="190" cy="108" r="26" fill="#7B6CF6" stroke="#2D3047" stroke-width="3.5"/>' +
+              '<path d="M116 108h48" stroke="#2D3047" stroke-width="5" stroke-linecap="round"/>' +
+              '<circle cx="90" cy="108" r="9" fill="#FFFFFF"/><circle cx="190" cy="108" r="9" fill="#FFFFFF"/>' +
             '</svg>' +
+            '<div class="kotak-mengapa" style="padding:12px 16px;text-align:left;font-size:0.96rem">' +
+              '<strong>Mengapa kita perlu mencerna?</strong>' +
+              '<ul class="daftar-poin" style="margin-top:4px">' + poinHtml + '</ul>' +
+            '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="kotak-mengapa">' +
-          '<strong>Mengapa kita perlu mencerna?</strong>' +
-          '<ul class="daftar-poin">' + poinHtml + '</ul>' +
-        '</div>' +
+        buatFaktaMini(data.faktaSeru) +
       '</article>'
     );
   }
@@ -392,20 +457,19 @@
   function renderBagian2(data) {
     const tombolOrgan = data.organHotspot.map(function (org) {
       return (
-        '<button type="button" class="btn-organ-chip" data-organ-id="' + org.id + '">' +
+        '<button type="button" class="btn-organ-chip" style="min-height:40px;padding:6px 12px;font-size:0.9rem" data-organ-id="' + org.id + '">' +
           '<span>' + org.nomor + '.</span><span>' + org.nama + '</span>' +
         '</button>'
       );
     }).join('');
 
     return (
-      '<article class="materi-kartu-utama">' +
-        '<h2 class="materi-subjudul">2. ' + data.judul + '</h2>' +
-        '<p>' + data.pengantar + '</p>' +
-        '<div class="peta-grid">' +
-          '<div class="peta-svg-bungkus">' +
+      '<article class="materi-slide">' +
+        '<div class="materi-slide-kepala"><h2>2. ' + data.judul + '</h2><span style="font-size:0.95rem;color:var(--teks-lunak)">Klik angka 1-7 pada gambar</span></div>' +
+        '<div class="peta-panggung-grid">' +
+          '<div class="peta-svg-bungkus" style="padding:10px">' +
             '<div class="peta-gambar-wrap">' +
-              '<img src="assets/img/sistem-pencernaan-lengkap.jpg" alt="Peta anatomi sistem pencernaan manusia" class="peta-gambar-buku" width="360" height="360" loading="lazy">' +
+              '<img src="assets/img/sistem-pencernaan-lengkap.jpg" alt="Peta anatomi sistem pencernaan manusia" class="peta-gambar-buku" width="310" height="310" loading="lazy">' +
               '<button type="button" class="hotspot-organ peta-pin" style="top:21%;left:50%" aria-label="1. Mulut" data-organ-id="mulut">1</button>' +
               '<button type="button" class="hotspot-organ peta-pin" style="top:35%;left:50%" aria-label="2. Kerongkongan" data-organ-id="kerongkongan">2</button>' +
               '<button type="button" class="hotspot-organ peta-pin" style="top:52%;left:58%" aria-label="3. Lambung" data-organ-id="lambung">3</button>' +
@@ -414,19 +478,19 @@
               '<button type="button" class="hotspot-organ peta-pin" style="top:81%;left:50%" aria-label="6. Rektum" data-organ-id="rektum">6</button>' +
               '<button type="button" class="hotspot-organ peta-pin" style="top:90%;left:50%" aria-label="7. Anus" data-organ-id="anus">7</button>' +
             '</div>' +
-            '<button type="button" id="btn-lihat-jalur" class="btn btn-ungu btn-kecil" style="margin-top:14px">Lihat Perjalanan Makanan</button>' +
           '</div>' +
-          '<div>' +
-            '<div class="peta-daftar-tombol">' + tombolOrgan + '</div>' +
-            '<div id="popup-organ" class="popup-organ" hidden>' +
-              '<div class="popup-organ-header">' +
-                '<h3 id="popup-organ-nama" style="margin:0"></h3>' +
-                '<button type="button" id="btn-tutup-popup" class="btn-tutup-popup" aria-label="Tutup info organ">X</button>' +
+          '<div style="display:flex;flex-direction:column;gap:12px">' +
+            '<div class="peta-daftar-tombol" style="margin:0">' + tombolOrgan + '</div>' +
+            '<button type="button" id="btn-lihat-jalur" class="btn btn-ungu btn-kecil" style="align-self:flex-start">Lihat Perjalanan Makanan</button>' +
+            '<div id="popup-organ" class="popup-organ" style="padding:14px 18px">' +
+              '<div class="popup-organ-header" style="margin-bottom:4px">' +
+                '<h3 id="popup-organ-nama" style="margin:0">Pilih salah satu organ (1-7)</h3>' +
               '</div>' +
-              '<p id="popup-organ-fungsi" style="margin:0"></p>' +
+              '<p id="popup-organ-fungsi" style="margin:0">Klik nomor pada gambar atau tombol organ di atas untuk melihat fungsinya.</p>' +
             '</div>' +
           '</div>' +
         '</div>' +
+        buatFaktaMini(data.faktaSeru) +
       '</article>'
     );
   }
@@ -506,46 +570,45 @@
   }
 
   function renderBagian3(data) {
-    const kartuHtml = data.kartuOrgan.map(function (k, idx) {
+    const daftarOrgan = data.kartuOrgan;
+    const k = daftarOrgan[organAktif] || daftarOrgan[0];
+    const tabHtml = daftarOrgan.map(function (org, idx) {
       return (
-        '<div class="flip-kartu" data-flip-idx="' + idx + '">' +
-          '<div class="flip-kartu-depan">' +
-            buatSvgOrgan(k.id) +
-            '<h3 style="margin:0">' + k.nama + '</h3>' +
-            '<p style="margin:0;color:var(--teks-lunak)">Klik tombol di bawah untuk melihat tugasnya.</p>' +
-          '</div>' +
-          '<div class="flip-kartu-belakang" hidden>' +
-            '<h3 style="margin:0">' + k.nama + '</h3>' +
-            '<p style="margin:0"><strong>Tugasnya:</strong> ' + k.tugas + '</p>' +
-            '<p style="margin:0;color:var(--teks-lunak)"><strong>Fakta Seru:</strong> ' + k.faktaSeru + '</p>' +
-          '</div>' +
-          '<button type="button" class="btn btn-kuning btn-kecil btn-balik-kartu" aria-pressed="false">Balik Kartu</button>' +
-        '</div>'
+        '<button type="button" class="organ-tab-btn' + (idx === organAktif ? ' aktif' : '') + '" data-organ-tab="' + idx + '">' +
+          (idx + 1) + '. ' + org.nama +
+        '</button>'
       );
     }).join('');
 
     return (
-      '<article class="materi-kartu-utama">' +
-        '<h2 class="materi-subjudul">3. ' + data.judul + '</h2>' +
-        '<p>' + data.pengantar + '</p>' +
-        '<div class="flip-grid">' + kartuHtml + '</div>' +
+      '<article class="materi-slide">' +
+        '<div class="materi-slide-kepala"><h2>3. ' + data.judul + '</h2><span style="font-size:0.95rem;color:var(--teks-lunak)">Organ ' + (organAktif + 1) + ' dari ' + daftarOrgan.length + '</span></div>' +
+        '<div class="organ-tab-bar">' + tabHtml + '</div>' +
+        '<div class="organ-tunggal-grid">' +
+          '<div class="organ-foto-kotak">' +
+            buatSvgOrgan(k.id) +
+            '<strong style="font-size:1.35rem">' + k.nama + '</strong>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:14px">' +
+            '<div class="kotak-analogi" style="margin:0;padding:16px 20px">' +
+              '<h3 style="margin:0 0 6px">' + k.nama + '</h3>' +
+              '<p style="margin:0;font-size:1.08rem"><strong>Tugasnya:</strong> ' + k.tugas + '</p>' +
+            '</div>' +
+            '<div class="kotak-mengapa" style="padding:14px 18px">' +
+              '<p style="margin:0;font-size:1rem"><strong>Fakta Seru Organ:</strong> ' + k.faktaSeru + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        buatFaktaMini(data.faktaSeru) +
       '</article>'
     );
   }
 
   function pasangInteraksiBagian3() {
-    document.querySelectorAll('.btn-balik-kartu').forEach(function (btn) {
+    document.querySelectorAll('[data-organ-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        const kartu = btn.closest('.flip-kartu');
-        if (!kartu) return;
-        const depan = kartu.querySelector('.flip-kartu-depan');
-        const belakang = kartu.querySelector('.flip-kartu-belakang');
-        const jadiTerbalik = !kartu.classList.contains('terbalik');
-        kartu.classList.toggle('terbalik', jadiTerbalik);
-        if (depan) depan.hidden = jadiTerbalik;
-        if (belakang) belakang.hidden = !jadiTerbalik;
-        btn.setAttribute('aria-pressed', jadiTerbalik ? 'true' : 'false');
-        btn.textContent = jadiTerbalik ? 'Lihat Gambar' : 'Balik Kartu';
+        organAktif = Number(btn.getAttribute('data-organ-tab')) || 0;
+        renderMateri();
       });
     });
   }
@@ -553,50 +616,51 @@
   function renderBagian4(data) {
     const kartuMg = data.miniGame.map(function (item) {
       return (
-        '<button type="button" class="mg-item" draggable="true" data-mg-id="' + item.id + '" data-mg-jenis="' + item.jenis + '">' +
+        '<button type="button" class="mg-item" style="min-height:40px;padding:6px 12px;font-size:0.92rem" draggable="true" data-mg-id="' + item.id + '" data-mg-jenis="' + item.jenis + '">' +
           item.teks +
         '</button>'
       );
     }).join('');
 
     return (
-      '<article class="materi-kartu-utama">' +
-        '<h2 class="materi-subjudul">4. ' + data.judul + '</h2>' +
-        '<div class="banding-grid">' +
-          '<div class="kartu-mekanik">' +
-            '<h3 style="margin-bottom:8px">' + data.mekanik.judul + '</h3>' +
-            '<p><strong>Arti:</strong> ' + data.mekanik.arti + '</p>' +
-            '<p><strong>Contoh:</strong> ' + data.mekanik.contoh + '</p>' +
-            '<p style="margin:0"><strong>Ciri:</strong> ' + data.mekanik.ciri + '</p>' +
+      '<article class="materi-slide">' +
+        '<div class="materi-slide-kepala"><h2>4. ' + data.judul + '</h2></div>' +
+        '<div class="mekanik-panggung-grid">' +
+          '<div style="display:flex;flex-direction:column;gap:10px">' +
+            '<div class="kartu-mekanik" style="padding:14px 16px;font-size:0.95rem">' +
+              '<h3 style="margin:0 0 4px;font-size:1.15rem">' + data.mekanik.judul + '</h3>' +
+              '<p style="margin:0 0 4px"><strong>Arti:</strong> ' + data.mekanik.arti + '</p>' +
+              '<p style="margin:0"><strong>Contoh:</strong> ' + data.mekanik.contoh + '</p>' +
+            '</div>' +
+            '<div class="kartu-kimiawi" style="padding:14px 16px;font-size:0.95rem">' +
+              '<h3 style="margin:0 0 4px;font-size:1.15rem">' + data.kimiawi.judul + '</h3>' +
+              '<p style="margin:0 0 4px"><strong>Arti:</strong> ' + data.kimiawi.arti + '</p>' +
+              '<p style="margin:0"><strong>Contoh:</strong> ' + data.kimiawi.contoh + '</p>' +
+            '</div>' +
+            '<div class="kotak-percobaan" style="margin:0;padding:10px 14px;font-size:0.9rem">' +
+              '<strong>' + data.percobaan.judul + ':</strong> ' + data.percobaan.langkah + ' <em>(' + data.percobaan.catatan + ')</em>' +
+            '</div>' +
           '</div>' +
-          '<div class="kartu-kimiawi">' +
-            '<h3 style="margin-bottom:8px">' + data.kimiawi.judul + '</h3>' +
-            '<p><strong>Arti:</strong> ' + data.kimiawi.arti + '</p>' +
-            '<p><strong>Contoh:</strong> ' + data.kimiawi.contoh + '</p>' +
-            '<p style="margin:0"><strong>Ciri:</strong> ' + data.kimiawi.ciri + '</p>' +
+          '<div class="minigame-kotak" style="padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between">' +
+            '<div>' +
+              '<h3 style="margin:0 0 4px;font-size:1.15rem">Mini Game: Mekanik atau Kimiawi?</h3>' +
+              '<p style="margin:0;font-size:0.92rem">Klik kartu lalu klik keranjang yang tepat.</p>' +
+              '<div id="mg-daftar" class="minigame-kartu-daftar" style="margin:10px 0">' + kartuMg + '</div>' +
+            '</div>' +
+            '<div class="mg-keranjang-grid">' +
+              '<button type="button" class="mg-keranjang mg-keranjang-mekanik" style="min-height:92px;padding:10px" data-target-jenis="mekanik">' +
+                '<strong>Keranjang Mekanik</strong>' +
+                '<div id="mg-isi-mekanik" class="mg-isi-daftar"></div>' +
+              '</button>' +
+              '<button type="button" class="mg-keranjang mg-keranjang-kimiawi" style="min-height:92px;padding:10px" data-target-jenis="kimiawi">' +
+                '<strong>Keranjang Kimiawi</strong>' +
+                '<div id="mg-isi-kimiawi" class="mg-isi-daftar"></div>' +
+              '</button>' +
+            '</div>' +
+            '<p id="mg-umpan-balik" class="mg-umpan-balik" style="margin:6px 0 0;min-height:24px;font-size:0.95rem" aria-live="polite"></p>' +
           '</div>' +
         '</div>' +
-        '<div class="kotak-percobaan">' +
-          '<h3 style="margin-bottom:6px">' + data.percobaan.judul + '</h3>' +
-          '<p style="margin-bottom:6px">' + data.percobaan.langkah + '</p>' +
-          '<p style="margin:0;font-weight:800">' + data.percobaan.catatan + '</p>' +
-        '</div>' +
-        '<div class="minigame-kotak">' +
-          '<h3 style="margin-bottom:6px">Mini Game: Mekanik atau Kimiawi?</h3>' +
-          '<p style="margin:0">Seret kartu ke keranjang yang tepat, atau klik kartu lalu klik keranjangnya.</p>' +
-          '<div id="mg-daftar" class="minigame-kartu-daftar">' + kartuMg + '</div>' +
-          '<div class="mg-keranjang-grid">' +
-            '<button type="button" class="mg-keranjang mg-keranjang-mekanik" data-target-jenis="mekanik">' +
-              '<strong>Keranjang Mekanik</strong>' +
-              '<div id="mg-isi-mekanik" class="mg-isi-daftar"></div>' +
-            '</button>' +
-            '<button type="button" class="mg-keranjang mg-keranjang-kimiawi" data-target-jenis="kimiawi">' +
-              '<strong>Keranjang Kimiawi</strong>' +
-              '<div id="mg-isi-kimiawi" class="mg-isi-daftar"></div>' +
-            '</button>' +
-          '</div>' +
-          '<p id="mg-umpan-balik" class="mg-umpan-balik" aria-live="polite"></p>' +
-        '</div>' +
+        buatFaktaMini(data.faktaSeru) +
       '</article>'
     );
   }
@@ -663,11 +727,11 @@
 
   function renderBagian5(data) {
     return (
-      '<article class="materi-kartu-utama">' +
-        '<h2 class="materi-subjudul">5. ' + data.judul + '</h2>' +
-        '<div class="nasi-grid">' +
-          '<div class="peta-svg-bungkus">' +
-            '<svg viewBox="0 0 280 400" width="280" height="400" aria-label="Animasi perjalanan sepotong nasi">' +
+      '<article class="materi-slide">' +
+        '<div class="materi-slide-kepala"><h2>5. ' + data.judul + '</h2></div>' +
+        '<div class="nasi-grid" style="flex:1;min-height:0">' +
+          '<div class="peta-svg-bungkus" style="padding:10px">' +
+            '<svg viewBox="0 0 280 390" width="240" height="334" style="margin:0 auto" aria-label="Animasi perjalanan sepotong nasi">' +
               '<path d="M90 124c0-14 12-24 26-24h48c14 0 26 10 26 24l12 194c1 14-10 26-24 26H102c-14 0-25-12-24-26l12-194z" fill="#FFFFFF" stroke="#2D3047" stroke-width="4"/>' +
               '<circle cx="140" cy="60" r="40" fill="#FFD6B0" stroke="#2D3047" stroke-width="4"/>' +
               '<path d="M140 74v68c0 24 24 30 24 52s-36 30-36 58c0 22 26 22 26 44 0 18-14 26-14 70" fill="none" stroke="#2EC4B6" stroke-width="10" stroke-linecap="round" opacity="0.35"/>' +
@@ -685,9 +749,10 @@
               '<button type="button" id="btn-nasi-ulang" class="btn btn-ungu btn-kecil">Ulang</button>' +
             '</div>' +
             '<div id="nasi-balon" class="nasi-balon">' + data.langkahNasi[0].pesan + '</div>' +
-            '<p style="margin:0;color:var(--teks-lunak)">Perhatikan bagaimana nasi berubah bentuk selama melewati setiap organ.</p>' +
+            '<p style="margin:0;color:var(--teks-lunak)">Tekan tombol Putar untuk melihat perjalanan nasi dari mulut sampai anus.</p>' +
           '</div>' +
         '</div>' +
+        buatFaktaMini(data.faktaSeru) +
       '</article>'
     );
   }
@@ -737,33 +802,24 @@
     const kartuHtml = data.kebiasaan.map(function (item) {
       return (
         '<div class="kartu-sehat kartu-sehat-' + item.warna + '">' +
-          '<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">' +
-            '<circle cx="18" cy="18" r="16" fill="#FFFFFF" stroke="#2D3047" stroke-width="2.5"/>' +
-            '<path d="M11 18l5 5 9-10" fill="none" stroke="#2BB673" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '</svg>' +
-          '<h3 style="margin:0;font-size:1.15rem">' + item.judul + '</h3>' +
-          '<p style="margin:0;color:var(--teks-lunak);font-size:1rem">' + item.deskripsi + '</p>' +
+          '<h3 style="margin:0">' + item.judul + '</h3>' +
+          '<p style="margin:0;color:var(--teks-lunak)">' + item.deskripsi + '</p>' +
         '</div>'
       );
     }).join('');
 
     const jajananHtml = data.jajananSehat.map(function (j) {
-      return (
-        '<div class="jajanan-item">' +
-          '<strong>' + j.nama + '</strong>' +
-          '<p style="margin:4px 0 0;font-size:0.95rem;color:var(--teks-lunak)">' + j.keterangan + '</p>' +
-        '</div>'
-      );
-    }).join('');
+      return '<span><strong>' + j.nama + ':</strong> ' + j.keterangan + '</span>';
+    }).join(' &bull; ');
 
     return (
-      '<article class="materi-kartu-utama">' +
-        '<h2 class="materi-subjudul">6. ' + data.judul + '</h2>' +
-        '<div class="sehat-grid">' + kartuHtml + '</div>' +
-        '<div class="kotak-jajanan">' +
-          '<h3 style="margin:0">Jajanan Sehat Pilihan Lambi</h3>' +
-          '<div class="jajanan-grid">' + jajananHtml + '</div>' +
+      '<article class="materi-slide">' +
+        '<div class="materi-slide-kepala"><h2>6. ' + data.judul + '</h2></div>' +
+        '<div class="sehat-grid-ringkas">' + kartuHtml + '</div>' +
+        '<div class="kotak-jajanan" style="padding:10px 16px;font-size:0.94rem">' +
+          '<strong>Jajanan Sehat Pilihan Lambi:</strong> ' + jajananHtml +
         '</div>' +
+        buatFaktaMini(data.faktaSeru) +
       '</article>'
     );
   }
@@ -772,7 +828,7 @@
     const poinHtml = data.rangkuman.map(function (teks) {
       return (
         '<li class="rangkuman-item">' +
-          '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" style="flex-shrink:0">' +
+          '<svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true" style="flex-shrink:0">' +
             '<circle cx="14" cy="14" r="12" fill="#2BB673"/>' +
             '<path d="M9 14l3.5 3.5 6.5-7" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
           '</svg>' +
@@ -785,7 +841,7 @@
     const videoIsi = idVideo
       ? '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(idVideo) + '" title="Video Sistem Pencernaan" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
       : '<div class="video-placeholder">' +
-          '<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="margin:0 auto 10px">' +
+          '<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" style="margin:0 auto 8px">' +
             '<rect x="6" y="14" width="52" height="36" rx="10" fill="#FFFFFF" stroke="#2D3047" stroke-width="3"/>' +
             '<path d="M27 24l14 8-14 8z" fill="#FF7A59" stroke="#2D3047" stroke-width="2.5" stroke-linejoin="round"/>' +
           '</svg>' +
@@ -797,14 +853,17 @@
       : 'https://www.youtube.com/results?search_query=sistem+pencernaan+manusia+kelas+5+sd';
 
     return (
-      '<article class="materi-kartu-utama">' +
-        '<h2 class="materi-subjudul">7. ' + data.judul + '</h2>' +
-        '<ul class="rangkuman-daftar">' + poinHtml + '</ul>' +
-        '<div class="video-kotak">' +
-          '<h3 style="margin-bottom:10px">Video Pembelajaran</h3>' +
-          '<div class="video-rasio">' + videoIsi + '</div>' +
-          '<a href="' + urlYoutube + '" target="_blank" rel="noopener noreferrer" class="video-link-cadangan">Buka di YouTube</a>' +
+      '<article class="materi-slide">' +
+        '<div class="materi-slide-kepala"><h2>7. ' + data.judul + '</h2></div>' +
+        '<div class="rangkuman-panggung-grid">' +
+          '<ul class="rangkuman-daftar">' + poinHtml + '</ul>' +
+          '<div class="video-kotak" style="margin:0;padding:14px">' +
+            '<h3 style="margin:0 0 8px;font-size:1.1rem">Video Pembelajaran</h3>' +
+            '<div class="video-rasio">' + videoIsi + '</div>' +
+            '<a href="' + urlYoutube + '" target="_blank" rel="noopener noreferrer" class="video-link-cadangan" style="font-size:0.92rem">Buka di YouTube</a>' +
+          '</div>' +
         '</div>' +
+        buatFaktaMini(data.faktaSeru) +
       '</article>'
     );
   }
@@ -825,20 +884,8 @@
     perbaruiProgres();
     catatProgresTujuanDariBagian(bagianMateriAktif);
 
-    const badge = document.getElementById('materi-badge');
     const stepper = document.getElementById('materi-stepper');
-    const progresFill = document.getElementById('materi-progres-fill');
     const wadah = document.getElementById('materi-wadah');
-    const faktaEl = document.getElementById('materi-fakta-seru');
-    const lambiEl = document.getElementById('materi-ucapan-lambi');
-    const btnPrev = document.getElementById('btn-materi-prev');
-    const btnNext = document.getElementById('btn-materi-next');
-    const btnUji = document.getElementById('btn-materi-uji');
-
-    if (badge) badge.textContent = 'Bagian ' + bagianMateriAktif + ' dari 7';
-    if (progresFill) progresFill.style.width = Math.round((bagianMateriAktif / 7) * 100) + '%';
-    if (faktaEl) faktaEl.textContent = dataAktif.faktaSeru;
-    if (lambiEl) lambiEl.textContent = dataAktif.ucapanLambi;
 
     if (stepper) {
       stepper.innerHTML = daftarBagian.map(function (b) {
@@ -855,6 +902,7 @@
       stepper.querySelectorAll('[data-step-nomor]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           bagianMateriAktif = Number(btn.getAttribute('data-step-nomor'));
+          organAktif = 0;
           renderMateri();
         });
       });
@@ -871,9 +919,6 @@
       else if (bagianMateriAktif === 7) kontenHtml = renderBagian7(dataAktif);
 
       wadah.innerHTML = kontenHtml;
-      wadah.classList.remove('materi-wadah');
-      void wadah.offsetWidth;
-      wadah.classList.add('materi-wadah');
 
       if (bagianMateriAktif === 2) pasangInteraksiBagian2(dataAktif);
       else if (bagianMateriAktif === 3) pasangInteraksiBagian3();
@@ -881,30 +926,65 @@
       else if (bagianMateriAktif === 5) pasangInteraksiBagian5(dataAktif);
     }
 
-    if (btnPrev) btnPrev.disabled = bagianMateriAktif <= 1;
-    if (btnNext) btnNext.style.display = bagianMateriAktif >= 7 ? 'none' : 'inline-flex';
-    if (btnUji) btnUji.style.display = bagianMateriAktif === 7 ? 'inline-flex' : 'none';
+    let teksStatus = 'Materi ' + bagianMateriAktif + ' dari 7';
+    if (bagianMateriAktif === 3) {
+      const org = dataAktif.kartuOrgan[organAktif];
+      teksStatus = 'Organ ' + (organAktif + 1) + ' dari 7: ' + (org ? org.nama : '');
+    }
+
+    aturBarBawah({
+      status: teksStatus,
+      onKembali: function () {
+        if (bagianMateriAktif === 3 && organAktif > 0) {
+          organAktif -= 1;
+          renderMateri();
+        } else if (bagianMateriAktif > 1) {
+          bagianMateriAktif -= 1;
+          organAktif = bagianMateriAktif === 3 ? 6 : 0;
+          renderMateri();
+        } else {
+          window.location.hash = '#tujuan';
+        }
+      },
+      labelLanjut: bagianMateriAktif === 7 ? 'MULAI UJI PEMAHAMAN &#9654;' : 'LANJUT &#9654;',
+      onLanjut: function () {
+        if (bagianMateriAktif === 3 && organAktif < 6) {
+          organAktif += 1;
+          renderMateri();
+        } else if (bagianMateriAktif < 7) {
+          bagianMateriAktif += 1;
+          organAktif = 0;
+          renderMateri();
+        } else {
+          window.location.hash = '#uji';
+        }
+      }
+    });
   }
 
   function pasangNavigasiMateri() {
-    const btnPrev = document.getElementById('btn-materi-prev');
-    const btnNext = document.getElementById('btn-materi-next');
-    if (btnPrev) {
-      btnPrev.addEventListener('click', function () {
-        if (bagianMateriAktif > 1) {
-          bagianMateriAktif -= 1;
-          renderMateri();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+    const btnKembali = document.getElementById('btn-alur-kembali');
+    const btnLanjut = document.getElementById('btn-alur-lanjut');
+    const btnMulaiBeranda = document.getElementById('btn-mulai-beranda');
+
+    if (btnKembali) {
+      btnKembali.addEventListener('click', function () {
+        if (typeof SFX !== 'undefined') SFX.play('klik');
+        if (typeof aksiKembali === 'function') aksiKembali();
       });
     }
-    if (btnNext) {
-      btnNext.addEventListener('click', function () {
-        if (bagianMateriAktif < 7) {
-          bagianMateriAktif += 1;
-          renderMateri();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (btnLanjut) {
+      btnLanjut.addEventListener('click', function () {
+        if (typeof SFX !== 'undefined') SFX.play('klik');
+        if (typeof aksiLanjut === 'function') aksiLanjut();
+      });
+    }
+    if (btnMulaiBeranda) {
+      btnMulaiBeranda.addEventListener('click', function () {
+        if (typeof SFX !== 'undefined' && SFX.startMusicOnUserAction) {
+          SFX.startMusicOnUserAction();
         }
+        window.location.hash = '#tujuan';
       });
     }
   }
@@ -969,18 +1049,11 @@
     const svgHidden = p.foto ? ' hidden' : '';
 
     wadah.innerHTML =
-      '<div class="profil-kepala">' +
-        '<h1 id="judul-profil" style="margin:0">Profil Pengembang</h1>' +
-        '<div class="lambi-bar">' +
-          '<img src="assets/img/lambi.svg" alt="Maskot Lambi" class="lambi-ikon" width="70" height="70">' +
-          '<div class="balon-ucapan">' + p.ucapanLambi + '</div>' +
-        '</div>' +
-      '</div>' +
       '<div class="profil-grid">' +
         '<article class="kartu profil-kartu-biodata">' +
           '<div class="profil-avatar-lingkaran" id="profil-avatar-wrap">' +
             fotoHtml +
-            '<svg id="profil-avatar-svg" class="profil-avatar-svg" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"' + svgHidden + '>' +
+            '<svg id="profil-avatar-svg" class="profil-avatar-svg" viewBox="0 0 120 120" width="106" height="106" aria-hidden="true"' + svgHidden + '>' +
               '<circle cx="60" cy="60" r="56" fill="#D7F5F2"/>' +
               '<circle cx="60" cy="46" r="22" fill="#FFD6B0" stroke="#2D3047" stroke-width="3.5"/>' +
               '<path d="M38 42c4-18 40-18 44 0-12-8-32-8-44 0z" fill="#2D3047"/>' +
@@ -990,58 +1063,49 @@
             '</svg>' +
           '</div>' +
           '<div id="profil-tampil-mode">' +
-            '<h2 style="margin:12px 0 14px;text-align:center">' + amanHtml(biodata.nama) + '</h2>' +
-            '<dl class="profil-daftar-data">' +
+            '<h2 style="margin:8px 0 10px;text-align:center;font-size:1.25rem">' + amanHtml(biodata.nama) + '</h2>' +
+            '<dl class="profil-daftar-data" style="font-size:0.92rem">' +
               '<div><dt>NIM / NPM</dt><dd>' + amanHtml(biodata.nim) + '</dd></div>' +
               '<div><dt>Program Studi</dt><dd>' + amanHtml(biodata.prodi) + '</dd></div>' +
               '<div><dt>Kampus</dt><dd>' + amanHtml(biodata.kampus) + '</dd></div>' +
               '<div><dt>Dosen Pengampu</dt><dd>' + amanHtml(biodata.dosen) + '</dd></div>' +
-              '<div><dt>Tahun</dt><dd>' + amanHtml(biodata.tahun) + '</dd></div>' +
             '</dl>' +
-            '<div style="text-align:center;margin-top:16px">' +
-              '<button type="button" id="btn-edit-profil" class="btn btn-ungu btn-kecil">Edit Profil</button>' +
+            '<div style="display:flex;justify-content:center;gap:10px;margin-top:10px">' +
+              '<button type="button" id="btn-edit-profil" class="btn btn-ungu btn-kecil" style="min-height:40px;padding:6px 14px;font-size:0.92rem">Edit Profil</button>' +
+              '<button type="button" id="btn-hapus-progres" class="btn-hapus-progres" style="margin:0">Hapus Progres</button>' +
             '</div>' +
           '</div>' +
           '<form id="profil-edit-form" class="profil-edit-form" hidden>' +
-            '<label for="edit-profil-nama">Nama</label>' +
-            '<input id="edit-profil-nama" class="profil-input" type="text" value="' + amanHtml(biodata.nama) + '" required>' +
-            '<label for="edit-profil-nim">NIM / NPM</label>' +
-            '<input id="edit-profil-nim" class="profil-input" type="text" value="' + amanHtml(biodata.nim) + '" required>' +
-            '<label for="edit-profil-prodi">Program Studi</label>' +
-            '<input id="edit-profil-prodi" class="profil-input" type="text" value="' + amanHtml(biodata.prodi) + '" required>' +
-            '<label for="edit-profil-kampus">Kampus</label>' +
-            '<input id="edit-profil-kampus" class="profil-input" type="text" value="' + amanHtml(biodata.kampus) + '" required>' +
-            '<label for="edit-profil-dosen">Dosen Pengampu</label>' +
-            '<input id="edit-profil-dosen" class="profil-input" type="text" value="' + amanHtml(biodata.dosen) + '" required>' +
-            '<label for="edit-profil-tahun">Tahun</label>' +
-            '<input id="edit-profil-tahun" class="profil-input" type="text" value="' + amanHtml(biodata.tahun) + '" required>' +
+            '<input id="edit-profil-nama" class="profil-input" type="text" placeholder="Nama" value="' + amanHtml(biodata.nama) + '" required>' +
+            '<input id="edit-profil-nim" class="profil-input" type="text" placeholder="NIM" value="' + amanHtml(biodata.nim) + '" required>' +
+            '<input id="edit-profil-prodi" class="profil-input" type="text" placeholder="Prodi" value="' + amanHtml(biodata.prodi) + '" required>' +
+            '<input id="edit-profil-kampus" class="profil-input" type="text" placeholder="Kampus" value="' + amanHtml(biodata.kampus) + '" required>' +
+            '<input id="edit-profil-dosen" class="profil-input" type="text" placeholder="Dosen" value="' + amanHtml(biodata.dosen) + '" required>' +
+            '<input id="edit-profil-tahun" class="profil-input" type="hidden" value="' + amanHtml(biodata.tahun) + '">' +
             '<div class="profil-edit-aksi">' +
-              '<button type="submit" class="btn btn-coral btn-kecil">Simpan</button>' +
-              '<button type="button" id="btn-batal-profil" class="btn btn-kuning btn-kecil">Batal</button>' +
+              '<button type="submit" class="btn btn-coral btn-kecil" style="min-height:40px;padding:6px 14px;font-size:0.92rem">Simpan</button>' +
+              '<button type="button" id="btn-batal-profil" class="btn btn-kuning btn-kecil" style="min-height:40px;padding:6px 14px;font-size:0.92rem">Batal</button>' +
             '</div>' +
           '</form>' +
         '</article>' +
         '<div class="profil-kolom-kanan">' +
-          '<article class="kartu">' +
-            '<h2>Tentang Media Ini</h2>' +
-            '<p><strong>Tujuan Media:</strong> ' + p.tentang.tujuan + '</p>' +
-            '<p><strong>Sasaran:</strong> ' + p.tentang.sasaran + '</p>' +
-            '<p style="margin:0"><strong>Teknologi:</strong> ' + p.tentang.teknologi + '</p>' +
+          '<article class="kartu" style="font-size:0.95rem">' +
+            '<h2 style="font-size:1.25rem;margin-bottom:6px">Tentang Media Ini</h2>' +
+            '<p style="margin:0 0 4px"><strong>Tujuan:</strong> ' + p.tentang.tujuan + '</p>' +
+            '<p style="margin:0"><strong>Sasaran:</strong> ' + p.tentang.sasaran + '</p>' +
           '</article>' +
           '<article class="kartu">' +
-            '<h2>Petunjuk Penggunaan</h2>' +
+            '<h2 style="font-size:1.25rem;margin-bottom:8px">Petunjuk Penggunaan (1 Alur)</h2>' +
             '<ol class="profil-petunjuk-daftar">' + petunjukHtml + '</ol>' +
           '</article>' +
-          '<article class="kartu">' +
-            '<h2>Ucapan Terima Kasih &amp; Sumber Gambar</h2>' +
+          '<article class="kartu" style="font-size:0.92rem">' +
+            '<h2 style="font-size:1.2rem;margin-bottom:4px">Ucapan Terima Kasih</h2>' +
             '<p style="margin:0">' + p.terimaKasih + '</p>' +
           '</article>' +
         '</div>' +
-      '</div>' +
-      '<div class="tujuan-aksi" style="margin-top:24px">' +
-        '<a href="#beranda" class="btn btn-kuning btn-kecil">Kembali ke Beranda</a>' +
-        '<a href="#uji" class="btn btn-coral">Ke Uji Pemahaman</a>' +
       '</div>';
+
+    pasangTombolHapusProgres();
 
     const fotoImg = document.getElementById('profil-foto-img');
     const avatarSvg = document.getElementById('profil-avatar-svg');
@@ -1147,13 +1211,14 @@
   }
 
   function inisialisasi() {
+    fitPanggung();
+    window.addEventListener('resize', fitPanggung);
     if (!window.location.hash) {
       window.location.replace('#beranda');
     }
     tampilkanHalaman(ambilHashValid());
     pasangTombolMusik();
     pasangNavigasiMateri();
-    pasangTombolHapusProgres();
 
     window.addEventListener('hashchange', function () {
       tampilkanHalaman(ambilHashValid());

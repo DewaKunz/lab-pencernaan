@@ -1284,32 +1284,46 @@ const PermainanUji = (function () {
       EfekVisual.konfeti();
     }
 
+    if (typeof window.aturBarBawah === 'function') {
+      window.aturBarBawah({
+        status: 'Hasil Akhir Petualangan',
+        onKembali: renderHub,
+        labelLanjut: 'KE PROFIL &#9654;',
+        onLanjut: function () { window.location.hash = '#profil'; }
+      });
+    }
+
     wadah.innerHTML =
-      '<div class="kartu layar-akhir">' +
-        '<img src="assets/img/lambi.svg" alt="Maskot Lambi menari" class="lambi-ikon lambi-menari" width="96" height="96" style="margin:0 auto 12px">' +
-        '<h1 style="margin-bottom:8px">Selamat, Detektif Pencernaan!</h1>' +
-        '<p class="akhir-pesan">' + pesanSemangat + '</p>' +
-        '<div class="akhir-ringkas">' +
-          '<div class="uji-total-item"><span>Total Skor: <strong>' + totalSkor + '</strong></span></div>' +
-          '<div class="uji-total-item"><span>Total Bintang: <strong>' + totalBintang + ' / 18</strong></span></div>' +
-        '</div>' +
-        '<div class="lencana-grid" style="margin:20px 0">' + buatDaftarLencanaHtml() + '</div>' +
-        '<div class="sertifikat-form">' +
-          '<label for="sertifikat-nama" class="sertifikat-label">Nama Siswa pada Sertifikat:</label>' +
-          '<input type="text" id="sertifikat-nama" class="sertifikat-input" placeholder="Ketik namamu di sini">' +
-        '</div>' +
-        '<div id="sertifikat-cetak" class="sertifikat-kotak">' +
-          '<p class="sertifikat-sub">Penghargaan Media Belajar IPAS Kelas 5 SD</p>' +
-          '<h2 class="sertifikat-judul">Sertifikat Detektif Pencernaan</h2>' +
-          '<p>Diberikan kepada:</p>' +
-          '<p id="sertifikat-nama-tampil" class="sertifikat-nama-tampil">Siswa Hebat</p>' +
-          '<p>Telah menyelesaikan petualangan sistem pencernaan dengan total skor <strong>' + totalSkor + '</strong> dan <strong>' + totalBintang + ' bintang</strong>.</p>' +
-          '<p class="sertifikat-tanggal">Tanggal: ' + tanggalHariIni + '</p>' +
-        '</div>' +
-        '<div class="hasil-aksi" style="margin-top:22px">' +
-          '<button type="button" id="btn-unduh-sertifikat" class="btn btn-coral">Unduh Sertifikat Mini</button>' +
-          '<button type="button" id="btn-ulangi-semua" class="btn btn-ungu btn-kecil">Ulangi Semua</button>' +
-          '<button type="button" id="btn-akhir-hub" class="btn btn-kuning btn-kecil">Kembali ke Menu Game</button>' +
+      '<div class="kartu layar-akhir" style="max-width:1160px;padding:20px 24px">' +
+        '<div style="display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center;text-align:left">' +
+          '<div style="text-align:center">' +
+            '<img src="assets/img/lambi.svg" alt="Maskot Lambi menari" class="lambi-ikon lambi-menari" width="76" height="76" style="margin:0 auto 8px">' +
+            '<h1 style="margin-bottom:6px;font-size:1.85rem">Selamat, Detektif Pencernaan!</h1>' +
+            '<p class="akhir-pesan" style="font-size:1.05rem;margin-bottom:8px">' + pesanSemangat + '</p>' +
+            '<div class="akhir-ringkas" style="margin:6px 0 12px">' +
+              '<div class="uji-total-item"><span>Total Skor: <strong>' + totalSkor + '</strong></span></div>' +
+              '<div class="uji-total-item"><span>Total Bintang: <strong>' + totalBintang + ' / 18</strong></span></div>' +
+            '</div>' +
+            '<div class="lencana-grid" style="margin:10px 0">' + buatDaftarLencanaHtml() + '</div>' +
+            '<div class="hasil-aksi" style="margin-top:12px">' +
+              '<button type="button" id="btn-unduh-sertifikat" class="btn btn-coral btn-kecil">Unduh Sertifikat Mini</button>' +
+              '<button type="button" id="btn-ulangi-semua" class="btn btn-ungu btn-kecil">Ulangi Semua</button>' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="sertifikat-form" style="margin-bottom:10px">' +
+              '<label for="sertifikat-nama" class="sertifikat-label">Nama Siswa:</label>' +
+              '<input type="text" id="sertifikat-nama" class="sertifikat-input" placeholder="Ketik namamu di sini">' +
+            '</div>' +
+            '<div id="sertifikat-cetak" class="sertifikat-kotak" style="padding:18px">' +
+              '<p class="sertifikat-sub">Penghargaan Media Belajar IPAS Kelas 5 SD</p>' +
+              '<h2 class="sertifikat-judul" style="font-size:1.55rem">Sertifikat Detektif Pencernaan</h2>' +
+              '<p style="margin:4px 0">Diberikan kepada:</p>' +
+              '<p id="sertifikat-nama-tampil" class="sertifikat-nama-tampil">Siswa Hebat</p>' +
+              '<p style="margin:4px 0;font-size:0.96rem">Telah menyelesaikan petualangan sistem pencernaan dengan total skor <strong>' + totalSkor + '</strong> dan <strong>' + totalBintang + ' bintang</strong>.</p>' +
+              '<p class="sertifikat-tanggal">Tanggal: ' + tanggalHariIni + '</p>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
       '</div>';
 
@@ -1390,38 +1404,40 @@ const PermainanUji = (function () {
     }).join('');
 
     wadah.innerHTML =
-      '<div class="uji-kepala">' +
-        '<div>' +
-          '<h1 id="judul-uji" style="margin-bottom:10px">Uji Pemahaman: Main dan Buktikan!</h1>' +
-          '<div class="lambi-bar">' +
-            '<img src="assets/img/lambi.svg" alt="Maskot Lambi bersemangat" class="lambi-ikon" width="70" height="70">' +
-            '<div class="balon-ucapan">' + APP_DATA.uji.ucapanLambiHub + '</div>' +
-          '</div>' +
+      '<div class="uji-kepala" style="align-items:center">' +
+        '<div style="display:flex;align-items:center;gap:14px">' +
+          '<h1 id="judul-uji" style="margin:0;font-size:1.75rem">Uji Pemahaman: Main dan Buktikan!</h1>' +
         '</div>' +
-        '<div class="uji-total-kotak">' +
-          '<div class="uji-total-item">' +
-            '<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.9 7.9 8.7 1.3-6.3 6.1 1.5 8.7-7.8-4.1-7.8 4.1 1.5-8.7-6.3-6.1 8.7-1.3z" fill="#FFC93C" stroke="#D49E15" stroke-width="2.2"/></svg>' +
-            '<span>Total Bintang: <strong>' + totalBintang + ' / 18</strong></span>' +
+        '<div style="display:flex;align-items:center;gap:12px">' +
+          '<div class="uji-total-kotak" style="flex-direction:row;padding:8px 14px;gap:16px">' +
+            '<div class="uji-total-item"><span>Total Bintang: <strong>' + totalBintang + ' / 18</strong></span></div>' +
+            '<div class="uji-total-item"><span>Total Skor: <strong>' + totalSkor + '</strong></span></div>' +
           '</div>' +
-          '<div class="uji-total-item">' +
-            '<span>Total Skor: <strong>' + totalSkor + '</strong></span>' +
-          '</div>' +
+          (jumlahDimainkan >= 6
+            ? '<button type="button" id="btn-hasil-akhir" class="btn btn-ungu btn-kecil btn-denyut">Lihat Hasil Akhir</button>'
+            : '') +
         '</div>' +
       '</div>' +
       '<section class="panel-perjalanan" aria-labelledby="judul-perjalananmu">' +
-        '<div class="perjalanan-atas">' +
-          '<h2 id="judul-perjalananmu" style="margin:0">Perjalananmu</h2>' +
-          '<span class="perjalanan-info">' + jumlahDimainkan + ' dari 6 game dimainkan (' + persenGame + '%)</span>' +
-        '</div>' +
-        '<div class="materi-progres-track" style="margin:12px 0 18px" aria-hidden="true">' +
-          '<div class="materi-progres-fill" style="width:' + persenGame + '%"></div>' +
+        '<div class="perjalanan-atas" style="margin-bottom:8px">' +
+          '<h2 id="judul-perjalananmu" style="margin:0;font-size:1.15rem">Perjalananmu &amp; Lencana</h2>' +
+          '<span class="perjalanan-info" style="font-size:0.95rem">' + jumlahDimainkan + ' dari 6 game dimainkan (' + persenGame + '%)</span>' +
         '</div>' +
         '<div class="lencana-grid">' + buatDaftarLencanaHtml() + '</div>' +
-        (jumlahDimainkan >= 6
-          ? '<div style="text-align:center;margin-top:20px"><button type="button" id="btn-hasil-akhir" class="btn btn-ungu btn-denyut">Lihat Hasil Akhir</button></div>'
-          : '') +
       '</section>' +
       '<div class="game-hub-grid">' + kartuHtml + '</div>';
+
+    if (typeof window.aturBarBawah === 'function') {
+      window.aturBarBawah({
+        status: 'Uji Pemahaman (' + jumlahDimainkan + '/6 Game)',
+        onKembali: function () { window.location.hash = '#materi'; },
+        labelLanjut: jumlahDimainkan >= 6 ? 'LIHAT HASIL AKHIR &#9654;' : 'KE PROFIL &#9654;',
+        onLanjut: function () {
+          if (jumlahDimainkan >= 6) tampilkanLayarAkhir(wadah);
+          else window.location.hash = '#profil';
+        }
+      });
+    }
 
     const btnHasilAkhir = document.getElementById('btn-hasil-akhir');
     if (btnHasilAkhir) {
@@ -1434,6 +1450,9 @@ const PermainanUji = (function () {
       btn.addEventListener('click', function () {
         const id = btn.getAttribute('data-game-id');
         if (modul[id]) {
+          if (typeof window.aturBarBawah === 'function') {
+            window.aturBarBawah({ sembunyi: true });
+          }
           gameAktif = modul[id];
           gameAktif.mulai(wadah, renderHub);
         }
