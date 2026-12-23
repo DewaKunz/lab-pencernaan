@@ -42,7 +42,7 @@ Aturan ini berlaku di atas semua prompt lain. Jika sebuah prompt bertentangan de
   assets/img/
   README.md
   ```
-- Library eksternal **tidak boleh dipakai**, kecuali Google Fonts (Baloo 2 untuk judul, Nunito untuk isi, dengan font cadangan sistem) dan embed video YouTube.
+- Library eksternal **tidak boleh dipakai**, kecuali Google Fonts (Baloo 2 untuk judul, Nunito untuk isi, dengan font cadangan sistem).
 - Semua gambar dibuat sebagai **SVG buatan sendiri** (inline atau di `assets/img/`). Dilarang mengambil gambar, ikon, suara, atau font dari internet kecuali yang disebut di atas. Gambar hasil generator wajib disimpan lokal. **Pengecualian:** tokoh, ornamen, latar, dan logo berupa gambar WebP hasil render model 3D buatan sendiri di `assets/img/`.
 - Suara dan musik dibuat dengan **Web Audio API** (tanpa file mp3). Musik hanya mulai setelah pengguna menekan tombol (aturan autoplay browser), volume rendah, dan bisa dimatikan.
 - `localStorage` selalu dibungkus **try/catch** dan harus ada cadangan jika tidak tersedia.
@@ -68,7 +68,7 @@ Aturan ini berlaku di atas semua prompt lain. Jika sebuah prompt bertentangan de
 - Nada hangat dan menyemangati. **Dilarang** kata kasar, menakutkan, menyalahkan anak, atau humor yang tidak pantas untuk anak SD. Pesan untuk jawaban salah harus menyemangati ("Hampir benar, coba lagi ya!").
 - **Kebenaran ilmiah wajib dijaga.** Urutan jalur makanan yang benar: mulut, kerongkongan, lambung, usus halus, usus besar, rektum, anus. Penyerapan sari makanan di usus halus. Penyerapan air di usus besar. Kerongkongan hanya mengantar makanan. Pencernaan mekanik = makanan dihaluskan secara fisik; pencernaan kimiawi = diubah oleh enzim/cairan pencernaan.
 - Jika kamu ragu pada sebuah fakta, **tulis keraguan itu di laporan**, jangan mengarang. Jangan menambah angka atau klaim ilmiah yang tidak ada di materi dari saya.
-- Tidak ada teks "Lorem ipsum" dan tidak ada placeholder yang terlupa. Placeholder yang sengaja (data profil, ID video YouTube) harus ada di `js/data.js` dan jelas mudah diganti.
+- Tidak ada teks "Lorem ipsum" dan tidak ada placeholder yang terlupa. Placeholder yang sengaja (data profil) harus ada di `js/data.js` dan jelas mudah diganti.
 
 ## 6. FITUR YANG WAJIB ADA (jangan hilangkan)
 

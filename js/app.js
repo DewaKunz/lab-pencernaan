@@ -1015,42 +1015,21 @@
   }
 
   function renderBagian7(data) {
-    const poinHtml = data.rangkuman.map(function (teks) {
+    const ornamen = ['pabrik', 'nasi', 'air', 'keranjang-mekanik', 'brokoli'];
+    const poinHtml = data.rangkuman.map(function (teks, i) {
       return (
         '<li class="rangkuman-item">' +
-          '<img src="assets/img/ornamen-bintang.webp" alt="" width="34" height="34">' +
+          '<img src="assets/img/ornamen-' + (ornamen[i] || 'bintang') + '.webp" alt="" width="52" height="52">' +
           '<span>' + teks + '</span>' +
         '</li>'
       );
     }).join('');
 
-    const idVideo = typeof VIDEO_ID === 'string' ? VIDEO_ID.trim() : '';
-    const videoIsi = idVideo
-      ? '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(idVideo) + '" title="Video Sistem Pencernaan" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
-      : '<div class="video-placeholder">' +
-          '<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" style="margin:0 auto 8px">' +
-            '<rect x="6" y="14" width="52" height="36" rx="10" fill="#FFFFFF" stroke="#2D3047" stroke-width="3"/>' +
-            '<path d="M27 24l14 8-14 8z" fill="#FF7A59" stroke="#2D3047" stroke-width="2.5" stroke-linejoin="round"/>' +
-          '</svg>' +
-          '<strong>Video segera hadir</strong>' +
-        '</div>';
-
-    const urlYoutube = idVideo
-      ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(idVideo)
-      : 'https://www.youtube.com/results?search_query=sistem+pencernaan+manusia+kelas+5+sd';
-
     return (
       '<article class="materi-slide slide-7">' +
         '<div class="materi-slide-kepala"><h2><img src="assets/img/ornamen-bintang.webp" alt="" class="kepala-ornamen" width="52" height="52">7. ' + data.judul + '</h2></div>' +
         '<div class="materi-isi">' +
-        '<div class="rangkuman-panggung-grid">' +
           '<ul class="rangkuman-daftar">' + poinHtml + '</ul>' +
-          '<div class="video-kotak" style="margin:0;padding:14px">' +
-            '<h3 style="margin:0 0 8px;font-size:1.1rem">Video Pembelajaran</h3>' +
-            '<div class="video-rasio">' + videoIsi + '</div>' +
-            '<a href="' + urlYoutube + '" target="_blank" rel="noopener noreferrer" class="video-link-cadangan">Buka di YouTube</a>' +
-          '</div>' +
-        '</div>' +
         '</div>' +
         buatFaktaMini(data) +
       '</article>'

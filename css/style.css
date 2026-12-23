@@ -1443,7 +1443,7 @@ button {
   border: 2px solid #B9ECE7;
 }
 
-/* Bagian 7: Rangkuman dan Video */
+/* Bagian 7: Rangkuman */
 .rangkuman-daftar {
   list-style: none;
   padding: 0;
@@ -1463,43 +1463,10 @@ button {
   font-weight: 700;
 }
 
-.video-kotak {
-  background: var(--krem);
-  border: 3px solid var(--ungu-gelap);
-  border-radius: 22px;
-  padding: 18px;
-  margin-bottom: 20px;
-}
 
-.video-rasio {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #E7E4FD;
-  display: grid;
-  place-items: center;
-}
 
-.video-rasio iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
 
-.video-placeholder {
-  text-align: center;
-  padding: 20px;
-}
 
-.video-link-cadangan {
-  display: inline-block;
-  margin-top: 10px;
-  font-weight: 800;
-  color: var(--ungu-gelap);
-  text-decoration: underline;
-}
 
 /* Efek Konfeti */
 .konfeti-wadah {
@@ -3079,25 +3046,6 @@ body.mode-panggung {
   line-height: 1.35;
 }
 
-.rangkuman-panggung-grid {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 20px;
-  align-items: center;
-  min-height: 0;
-}
-
-.rangkuman-panggung-grid .rangkuman-daftar {
-  margin: 0;
-  gap: 8px;
-}
-
-.rangkuman-panggung-grid .rangkuman-item {
-  padding: 10px 12px;
-  font-size: 0.98rem;
-}
-
 /* Uji Pemahaman 1 layar */
 .uji-panggung {
   width: 100%;
@@ -3325,8 +3273,6 @@ body.mode-panggung {
 .sehat-grid-ringkas .kartu-sehat h3 { margin: 0; font-size: 1.125rem; align-self: end; }
 .sehat-grid-ringkas .kartu-sehat p { margin: 0; font-size: 1.0625rem; line-height: 1.28; align-self: start; color: var(--teks-lunak); }
 .kotak-jajanan { line-height: 1.35; }
-.rangkuman-panggung-grid .rangkuman-item { font-size: 1.125rem; line-height: 1.3; }
-.materi-isi .video-placeholder { min-height: 0; }
 
 /* Menu game */
 .uji-panggung .uji-kepala { align-items: center; margin-bottom: 8px; }
@@ -3572,7 +3518,9 @@ body.mode-panggung {
 .sehat-grid-ringkas .kartu-sehat:nth-child(6n) { background: #EAF9E4; border-color: #8EDB7C; }
 .mg-keranjang-judul { display: flex; align-items: center; gap: 10px; }
 .mg-keranjang-judul img { width: 44px; height: auto; }
-.rangkuman-item img { width: 34px; flex-shrink: 0; }
+.materi-isi .rangkuman-daftar { margin: 0; gap: 10px; }
+.materi-slide .rangkuman-item { padding: 6px 18px; border-width: 3px; font-size: 1.25rem; line-height: 1.3; }
+.rangkuman-item img { width: 52px; height: 52px; object-fit: contain; flex-shrink: 0; }
 
 /* Tampilan HP dan tablet kecil: halaman digulir, menu di bawah.
    Batas 860px harus sama dengan LAYAR_HP di js/app.js */
@@ -3632,7 +3580,7 @@ body.mode-panggung {
   .materi-tokoh .materi-fakta-mini { flex: 1; }
   .materi-tokoh .materi-fakta-mini::after { display: none; }
   .materi-tokoh .tokoh { height: 150px; max-width: 38%; }
-  .organ-tunggal-grid, .peta-panggung-grid, .materi-isi .nasi-grid, .mekanik-panggung-grid, .rangkuman-panggung-grid, .sehat-grid-ringkas, .akhir-grid { grid-template-columns: minmax(0, 1fr); }
+  .organ-tunggal-grid, .peta-panggung-grid, .materi-isi .nasi-grid, .mekanik-panggung-grid, .sehat-grid-ringkas, .akhir-grid { grid-template-columns: minmax(0, 1fr); }
   .peta-panggung-grid .peta-gambar-wrap { height: auto; width: 100%; max-width: 330px; }
   .nasi-gambar { height: auto; width: 100%; max-width: 300px; }
   .materi-isi .peta-svg-bungkus { height: auto; }

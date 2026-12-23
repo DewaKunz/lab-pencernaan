@@ -1,5 +1,4 @@
 /* Data utama aplikasi disimpan sebagai objek JavaScript agar berjalan tanpa server */
-const VIDEO_ID = '';
 
 const APP_DATA = {
   judulAplikasi: 'Petualangan Sistem Pencernaan',
@@ -275,7 +274,7 @@ const APP_DATA = {
       },
       {
         nomor: 7,
-        judul: 'Rangkuman dan Video',
+        judul: 'Rangkuman Materi',
         rangkuman: [
           'Pencernaan mengubah makanan menjadi sari makanan.',
           'Urutan jalur makanan: mulut, kerongkongan, lambung, usus halus, usus besar, rektum, anus.',
