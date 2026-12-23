@@ -39,7 +39,7 @@
       </svg>
     </div>
 
-    <!-- Bar Atas: Logo, 5 Menu Tab, dan Kontrol Suara -->
+    <!-- Bar Atas: Logo, 6 Menu Tab, dan Kontrol Suara -->
     <header class="panggung-atas">
       <a href="#beranda" class="brand" aria-label="Beranda Petualangan Sistem Pencernaan">
         <img src="assets/img/logo.svg" alt="Logo Petualangan Sistem Pencernaan" class="brand-logo" width="48" height="48">
@@ -48,8 +48,9 @@
       <nav class="nav-panggung" aria-label="Menu utama">
         <a href="#beranda" class="nav-link" data-page="beranda">Beranda</a>
         <a href="#tujuan" class="nav-link" data-page="tujuan">Tujuan</a>
+        <a href="#asesmen" class="nav-link" data-page="asesmen">Asesmen</a>
         <a href="#materi" class="nav-link" data-page="materi">Materi</a>
-        <a href="#uji" class="nav-link" data-page="uji">Uji Pemahaman</a>
+        <a href="#uji" class="nav-link" data-page="uji">Uji<span class="nav-panjang"> Pemahaman</span></a>
         <a href="#profil" class="nav-link" data-page="profil">Profil</a>
       </nav>
 
@@ -121,6 +122,11 @@
               height="440"
               fetchpriority="high"
             >
+            <img src="assets/img/anak-budi-melambai.webp" alt="Budi, anak SD, melambaikan tangan" class="tokoh hero-tokoh-kiri" width="170" height="264">
+            <img src="assets/img/anak-sinta-makan.webp" alt="Sinta, anak SD, makan apel" class="tokoh hero-tokoh-kanan" width="160" height="281">
+            <img src="assets/img/ornamen-brokoli.webp" alt="" class="ornamen hero-ornamen-1" width="70" height="74">
+            <img src="assets/img/ornamen-wortel.webp" alt="" class="ornamen hero-ornamen-2" width="54" height="85">
+            <img src="assets/img/ornamen-air.webp" alt="" class="ornamen hero-ornamen-3" width="46" height="86">
           </div>
         </div>
       </section>
@@ -152,10 +158,23 @@
           </div>
 
           <div id="tujuan-daftar" class="tujuan-grid-5"></div>
+
+          <div class="tujuan-tokoh" aria-hidden="true">
+            <img src="assets/img/ornamen-buku.webp" alt="" class="ornamen" width="60" height="70">
+            <img src="assets/img/anak-budi-detektif.webp" alt="" class="tokoh" width="103" height="160">
+            <img src="assets/img/anak-aisyah-membaca.webp" alt="" class="tokoh" width="78" height="160">
+            <img src="assets/img/anak-sinta-melambai.webp" alt="" class="tokoh" width="107" height="160">
+            <img src="assets/img/ornamen-pensil.webp" alt="" class="ornamen" width="46" height="72">
+          </div>
         </div>
       </section>
 
-      <!-- HALAMAN 3: MATERI PEMBELAJARAN -->
+      <!-- HALAMAN 3: ASESMEN DIAGNOSTIK -->
+      <section id="page-asesmen" class="halaman" aria-labelledby="judul-asesmen">
+        <div id="asesmen-wadah" class="asesmen-panggung"></div>
+      </section>
+
+      <!-- HALAMAN 4: MATERI PEMBELAJARAN -->
       <section id="page-materi" class="halaman" aria-labelledby="judul-materi">
         <div class="materi-panggung">
           <h1 id="judul-materi" class="sr-only">Materi Pembelajaran</h1>
@@ -164,12 +183,12 @@
         </div>
       </section>
 
-      <!-- HALAMAN 4: UJI PEMAHAMAN -->
+      <!-- HALAMAN 5: UJI PEMAHAMAN -->
       <section id="page-uji" class="halaman" aria-labelledby="judul-uji">
         <div id="uji-wadah" class="uji-panggung"></div>
       </section>
 
-      <!-- HALAMAN 5: PROFIL PENGEMBANG -->
+      <!-- HALAMAN 6: PROFIL PENGEMBANG -->
       <section id="page-profil" class="halaman" aria-labelledby="judul-profil">
         <div id="profil-wadah" class="profil-panggung"></div>
       </section>

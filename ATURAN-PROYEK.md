@@ -27,7 +27,7 @@ Aturan ini berlaku di atas semua prompt lain. Jika sebuah prompt bertentangan de
 ## 3. ATURAN TEKNIS
 
 - Hanya **HTML, CSS, dan JavaScript biasa (vanilla)**. Tanpa framework, tanpa npm, tanpa bundler, tanpa backend, tanpa database.
-- Seluruh situs dalam **satu `index.html`** dengan perpindahan halaman memakai hash: `#beranda`, `#tujuan`, `#materi`, `#uji`, `#profil`. Hash yang tidak dikenal kembali ke `#beranda`.
+- Seluruh situs dalam **satu `index.html`** dengan perpindahan halaman memakai hash: `#beranda`, `#tujuan`, `#asesmen`, `#materi`, `#uji`, `#profil`. Hash yang tidak dikenal kembali ke `#beranda`.
 - Situs harus berjalan ketika **`index.html` dibuka langsung** (file://) dan ketika dihosting. Karena itu:
   - **Dilarang memakai `fetch()` untuk file lokal** dan dilarang memakai ES module `import` yang butuh server.
   - Semua data (materi, soal, teks tujuan, data profil) disimpan di `js/data.js` sebagai objek JavaScript.
@@ -41,7 +41,7 @@ Aturan ini berlaku di atas semua prompt lain. Jika sebuah prompt bertentangan de
   README.md
   ```
 - Library eksternal **tidak boleh dipakai**, kecuali Google Fonts (Baloo 2 untuk judul, Nunito untuk isi, dengan font cadangan sistem) dan embed video YouTube.
-- Semua gambar dibuat sebagai **SVG buatan sendiri** (inline atau di `assets/img/`). Dilarang mengambil gambar, ikon, suara, atau font dari internet kecuali yang disebut di atas. Gambar hasil generator wajib disimpan lokal.
+- Semua gambar dibuat sebagai **SVG buatan sendiri** (inline atau di `assets/img/`). Dilarang mengambil gambar, ikon, suara, atau font dari internet kecuali yang disebut di atas. Gambar hasil generator wajib disimpan lokal. **Pengecualian:** tokoh anak SD dan ornamen berupa gambar WebP hasil render model 3D buatan sendiri di `assets/img/`.
 - Suara dan musik dibuat dengan **Web Audio API** (tanpa file mp3). Musik hanya mulai setelah pengguna menekan tombol (aturan autoplay browser), volume rendah, dan bisa dimatikan.
 - `localStorage` selalu dibungkus **try/catch** dan harus ada cadangan jika tidak tersedia.
 - Dilarang memakai `alert()`, `confirm()`, dan `prompt()` bawaan browser. Buat dialog sendiri yang bertema ceria.
@@ -55,7 +55,7 @@ Aturan ini berlaku di atas semua prompt lain. Jika sebuah prompt bertentangan de
 - Jangan menambah warna di luar palet ini kecuali sebagai variasi tipis (lebih terang/gelap) dari warna yang ada.
 - Tampilan **ceria, ramah anak, kartun**: sudut membulat, bayangan lembut, tombol pill besar bergaya 3D, ilustrasi berwarna cerah.
 - Ukuran: teks isi **minimal 18px**, judul 32-48px, area sentuh tombol **minimal 48px**.
-- Maskot tetap **Lambi** (lambung kartun berwarna pink). Jangan mengganti karakter, nama, atau gayanya.
+- Maskot tetap **Lambi** (lambung kartun berwarna pink). Jangan mengganti karakter, nama, atau gayanya. Tokoh pendamping: Budi, Sinta, dan Aisyah (anak SD bergaya figur balok).
 - Animasi halus dan tidak berlebihan. Wajib menghormati `prefers-reduced-motion`.
 - Responsif: harus rapi di lebar **360, 390, 768, 1024, 1280, 1920 px**. Tidak boleh ada scroll horizontal, teks terpotong, atau elemen bertumpuk. Di HP, menu berpindah ke bar bawah.
 - Aksesibilitas: `lang="id"`, bisa dioperasikan dengan keyboard (Tab/Enter) dengan focus ring jelas, `aria-label` pada tombol ikon, `alt` pada gambar penting, kontras warna cukup.
@@ -70,8 +70,9 @@ Aturan ini berlaku di atas semua prompt lain. Jika sebuah prompt bertentangan de
 
 ## 6. FITUR YANG WAJIB ADA (jangan hilangkan)
 
-- Lima menu: Beranda, Tujuan Pembelajaran, Materi Pembelajaran, Uji Pemahaman, Profil Pengembang.
+- Enam menu: Beranda, Tujuan Pembelajaran, Asesmen Diagnostik, Materi Pembelajaran, Uji Pemahaman, Profil Pengembang.
 - Halaman **Tujuan Pembelajaran** dengan 5 tujuan (wajib).
+- Halaman **Asesmen Diagnostik** setelah Tujuan: 5 soal, tanpa nilai, dengan saran materi.
 - Di akhir Materi ada tombol **"Lanjut ke Uji Pemahaman"** yang berfungsi.
 - Enam game di Uji Pemahaman: Kuis Pintar, Benar atau Salah, Cocokkan Organ, Susun Jalur Makanan, Siapa Aku?, Misi Makan Sehat.
 - Skor, bintang (0-3), lencana, dan layar hasil akhir.
